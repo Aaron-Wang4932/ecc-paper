@@ -23,12 +23,6 @@ theorem, lemma, corollary, proposition, definition, example, remark, proof, pros
 - All theorem-like environments share one counter, numbered within each section.
 - `prose` is a shaded block for plain explanatory text; the optional argument is a heading: `\begin{prose}[Heading] ... \end{prose}`.
 
-## Compile
-```
-latexmk -pdf main.tex
-```
-(or run pdflatex / bibtex / pdflatex / pdflatex manually)
-
 ## Adding a section
 1. Create `sections/06_name.tex`.
 2. Add `\input{sections/06_name}` in `main.tex`.
