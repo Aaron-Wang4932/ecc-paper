@@ -1,0 +1,65 @@
+% ============================================================
+% config.tex  --  layout, theorem environments, prose
+%                 environment, hyperref / cleveref setup
+% ============================================================
+
+% --- Page layout ---
+\geometry{letterpaper, margin=1in}
+\onehalfspacing
+\setlength{\parindent}{0pt}
+
+% --- Headers / footers ---
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+
+% --- Lists ---
+\setlist{itemsep=2pt, topsep=4pt}
+
+% ------------------------------------------------------------
+% Theorem-like environments (amsthm)
+% All share one counter, numbered within sections.
+% ------------------------------------------------------------
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% Proof end-of-proof symbol
+\renewcommand{\qedsymbol}{$\blacksquare$}
+
+% ------------------------------------------------------------
+% Prose environment: a chunk of plain explanatory text.
+%   \begin{prose}            ... \end{prose}
+%   \begin{prose}[Heading]   ... \end{prose}
+% Renders as a lightly shaded block with an optional heading.
+% ------------------------------------------------------------
+\newtcolorbox{prose}[1][]{
+  enhanced,
+  breakable,
+  colback=gray!6,
+  colframe=gray!6,
+  boxrule=0pt,
+  left=8pt, right=8pt, top=6pt, bottom=6pt,
+  borderline west={2pt}{0pt}{gray!50},
+  fonttitle=\bfseries,
+  IfNoValueTF={#1}{}{title=#1, coltitle=black, colbacktitle=gray!6, attach title to upper={\par\smallskip}}
+}
+
+% --- cleveref names ---
+\crefname{theorem}{Theorem}{Theorems}
+\crefname{lemma}{Lemma}{Lemmas}
+\crefname{corollary}{Corollary}{Corollaries}
+\crefname{proposition}{Proposition}{Propositions}
+\crefname{definition}{Definition}{Definitions}
+\crefname{example}{Example}{Examples}
+\crefname{remark}{Remark}{Remarks}

@@ -1,0 +1,37 @@
+% ============================================================
+% commands.tex  --  ALL custom macros live here
+% ============================================================
+
+% --- Number sets / fields ---
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Fq}{\mathbb{F}_q}
+\newcommand{\Ftwo}{\mathbb{F}_2}
+
+% --- Delimiters ---
+\DeclarePairedDelimiter{\abs}{\lvert}{\rvert}
+\DeclarePairedDelimiter{\norm}{\lVert}{\rVert}
+\DeclarePairedDelimiter{\floor}{\lfloor}{\rfloor}
+\DeclarePairedDelimiter{\ceil}{\lceil}{\rceil}
+\DeclarePairedDelimiter{\inner}{\langle}{\rangle}
+\DeclarePairedDelimiter{\set}{\{}{\}}
+
+% --- Coding theory ---
+\newcommand{\C}{\mathcal{C}}                      % a code
+\newcommand{\dual}[1]{#1^{\perp}}                 % dual code
+\newcommand{\wt}{\operatorname{wt}}               % Hamming weight
+\newcommand{\dist}{\operatorname{d}}              % Hamming distance
+\newcommand{\Ball}{\operatorname{B}}              % Hamming ball
+\newcommand{\supp}{\operatorname{supp}}           % support
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Gen}{G}                              % generator matrix
+\newcommand{\Par}{H}                              % parity-check matrix
+\newcommand{\code}[3]{[#1,#2,#3]}                 % [n,k,d] code
+\newcommand{\Golay}[1]{\mathcal{G}_{#1}}          % Golay code G_n
+\newcommand{\transpose}[1]{#1^{\mathsf{T}}}
+
+% --- Convenience ---
+\newcommand{\defn}[1]{\textbf{#1}}                % bold a term being defined
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
