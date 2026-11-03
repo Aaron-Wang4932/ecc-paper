@@ -1,6 +1,18 @@
 % Definitions
-\textbf{Hamming distance:} given 2 vector codes $x,y\in \mathbb{F}^q_n$, the Hamming distance $\delta(x,y)$ is the number of entries that differ between them.
+\textbf{Hamming distance:} given 2 code vectors $x,y\in \mathbb{F}^q_n$, the Hamming distance $\Delta(x,y)$ is the number of entries that differ between them.
 
-\textbf{Hamming weight:} given a vector code $x$, Hamming weight, $\wt$, is the number of non-zero entires defined mathematically as $\wt=\delta(x,0)$.
+\textbf{Hamming weight:} given a code vector $x$, Hamming weight, $\wt$, is the number of non-zero entires defined mathematically as $\wt(x)=\Delta(x,0)$.
+
+\textbf{Minimum distance $d$ for code set $\C$:} the smallest distance of any 2 code vectors $x,y \in \C$, where: $$d=\operatorname*{min}_{x,y\in \C, x\neq y}\left\{\Delta(x,y)\right\}$$
+
+\textbf{Hamming ball:} let $\C=\{\{0,1\}^n$. A Hamming ball is a set of any vectors $y\in\C$ centered around a codeword $c\in\C$ where $\Delta(y,c)\leq r$. In other words: $$B_n(c,r)=\left\{y\in \C, \Delta(y,c)\leq r\right\}$$
+
+% Preliminary Lemmas
+\subsection{Preliminary Lemmas for Sphere-packing}
+% maximum number of errors that can be corrected
 
 % Sphere-packing bound
+\subsection{Sphere-packing Bound Theorem}
+\textbf{Theorem:} The cardinality of the code $\C$ is bounded above 
+
+\textbf{Corollary:} The sphere-packing bound becomes an inequality when the codes are \underline{perfect}.
