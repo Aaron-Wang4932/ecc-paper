@@ -1,0 +1,27 @@
+Mankind, especially in the digital age, often finds the need to exchange data with one other. One might make a phone call with a relative, burn media to a DVD, or even send a humorous cat meme to a group chat. In an ideal world, the data is always received uncorrupted. However, this is seldom the case in the real world. The DVD could be scratched, damaging the underlying bits. You could pass through a tunnel, thereby interrupting the signals composing your phone call. And a dropped internet connection could corrupt the precious cat meme your friends desperately wanted to see. How do we combat this?
+
+\begin{prose}[Naive Error Correction]
+    The most obvious method of error correction is to send three redundant copies. The receiver can simultaneously read these copies bit by bit, and take the majority bit vote if there are any discrepancies. Say they receive 
+    \vspace{-20pt}
+    \begin{center}
+        \[
+            \agree{0110}
+            \flipcol{0}{1}{1}   % bit 5: row 1 flipped (1 -> 0)
+            \agree{00001101001001}
+            \flipcol{0}{0}{1}   % bit 20: row 3 flipped (0 -> 1)
+            \agree{00000111000001101111011101010}
+            \flipcol{1}{0}{1}   % bit 50: row 2 flipped (1 -> 0)
+            \agree{1100100111100101100001}
+        \]
+        \label{fig:repetition-code}
+    \end{center}
+    \vspace{-15pt}
+    Each boxed column has a single bit mismatch that is resolved by the remaining two bits. Decoding, we get infer that the transmitted bitstring was \[
+  \bytegrid[matrix]{3}{3}{01101000,01101001,00100000,
+                  01110000,01101111,01110101,
+                  01110010,01111001,01100001}
+  = \text{``hi pourya''}.
+\]
+
+    
+\end{prose}

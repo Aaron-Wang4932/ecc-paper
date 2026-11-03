@@ -31,3 +31,45 @@
 % --- Convenience ---
 \newcommand{\defn}[1]{\textbf{#1}}                % bold a term being defined
 \newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+
+% --- Repetition-code demo ---
+% \agree{bits}          : three identical rows
+% \flipcol{a}{b}{c}     : one boxed column; a/b/c = bit in row 1/2/3
+\newcommand{\agree}[1]{%
+  \begin{array}{@{}c@{}}
+    \mathtt{#1}\\ \mathtt{#1}\\ \mathtt{#1}
+  \end{array}}
+
+\newcommand{\flipcol}[3]{%
+  {\setlength{\fboxsep}{1pt}\setlength{\fboxrule}{0.8pt}%
+   \fcolorbox{red}{white}{$\begin{array}{@{}c@{}}
+     \mathtt{#1}\\ \mathtt{#2}\\ \mathtt{#3}
+   \end{array}$}}}
+
+% --- Byte grid ---
+% \bytegrid[env]{rows}{cols}{comma-separated bytes}
+% Fills row by row; if there are fewer entries than cells, the rest stay blank.
+% Extra entries beyond rows*cols are ignored.
+\ExplSyntaxOn
+\seq_new:N \g__bytegrid_seq
+\tl_new:N \l__bytegrid_cell_tl
+\NewDocumentCommand{\bytegrid}{O{pmatrix} m m m}
+ {
+  \seq_gset_from_clist:Nn \g__bytegrid_seq {#4}
+  \begin{#1}
+   \int_step_inline:nn {#2}
+    {
+     \int_step_inline:nn {#3}
+      {
+       \seq_if_empty:NF \g__bytegrid_seq
+        {
+         \seq_gpop_left:NN \g__bytegrid_seq \l__bytegrid_cell_tl
+         \mathtt{\l__bytegrid_cell_tl}
+        }
+       \int_compare:nF { ####1 = #3 } { & }
+      }
+     \int_compare:nF { ##1 = #2 } { \\ }
+    }
+  \end{#1}
+ }
+\ExplSyntaxOff
