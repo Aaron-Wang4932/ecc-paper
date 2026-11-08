@@ -1,7 +1,7 @@
-Mankind, especially in the digital age, often finds the need to exchange data with one other. One might make a phone call with a relative, burn media to a DVD, or even send a humorous cat meme to a group chat. In an ideal world, the data is always received uncorrupted. However, this is seldom the case in the real world. The DVD could be scratched, damaging the underlying bits. You could pass through a tunnel, thereby interrupting the signals composing your phone call. And a dropped internet connection could corrupt the precious cat meme your friends desperately wanted to see. How do we combat this?
+Mankind, especially in the digital age, often finds the need to exchange data with one other. One might make a phone call with a relative, burn media to a DVD, or even send a humorous cat meme to a group chat. In an ideal world, the data is always received uncorrupted. However, this is seldom the case in the real world. The DVD could be scratched, damaging the underlying bits. You could pass through a tunnel, thereby interrupting the signals composing your phone call. A dropped internet connection could corrupt the precious cat meme your friends desperately wanted to see. How do we combat this?
 
 \begin{prose}[Naive Error Correction]
-    The most obvious method of error correction is to send three redundant copies. The receiver can simultaneously read these copies bit by bit, and take the majority bit vote if there are any discrepancies. Say they receive 
+    The most obvious method of error correction is to send three redundant copies. The receiver reads these simultaneously bit by bit, and takes the majority vote if there are any discrepancies. Say they receive 
     \vspace{-20pt}
     \begin{center}
         \[
@@ -12,16 +12,18 @@ Mankind, especially in the digital age, often finds the need to exchange data wi
             \agree{00000111000001101111011101010}
             \flipcol{1}{0}{1}   % bit 50: row 2 flipped (1 -> 0)
             \agree{1100100111100101100001}
-        \]
-        \label{fig:repetition-code}
+        \]\label{fig:repetition-code}
     \end{center}
     \vspace{-15pt}
-    Each boxed column has a single bit mismatch that is resolved by the remaining two bits. Decoding, we get infer that the transmitted bitstring was \[
+    Each boxed column has a single bit mismatch, resolved by the remaining two. Decoding, we consolidate the duplicated lines, thus inferring that the transmitted bitstring was \[
   \bytegrid[matrix]{3}{3}{01101000,01101001,00100000,
                   01110000,01101111,01110101,
                   01110010,01111001,01100001}
-  = \text{``hi pourya''}.
+  = \text{``}\verb|hi pourya|\text{''}.
 \]
-
-    
+The largest issue with this method is its \uline{efficiency} in data transmission — $\sim66\%$ of the message is dedicated to essentially the same data. Its \uline{robustness} in error correction and detection also leaves much to be desired: if two or more bits are flipped in a column, this method will not be able to correct it.
 \end{prose}
+Hence it is important to come up with error correcting codes which gives the largest ratio of data to error correction bits. Additionally, we wish to maximize its robustness, which is the amount of errors a code can detect and correct.
+\begin{remark}\label{rem:intro-motiv-1}
+  Error correction ``repairs'' a message by transforming it to its ``nearest'' counterpart (these terms will be discussed in later pages). It does \textbf{\uline{not}} guarantee the restoration of the original intended message, as with sufficiently many well-placed bit flips, a message may be corrupted in such a way that it forms another valid message. 
+\end{remark}
