@@ -1,7 +1,9 @@
+main.*
 main.aux
 main.bbl
 main.log
 main.out
 main.synctext.gz
 main.toc
+main.pdf
 .latexmkrc
