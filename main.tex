@@ -1,0 +1,38 @@
+\documentclass[11pt]{article}
+
+% ---------- Preamble modules ----------
+\input{preamble/packages}
+\input{preamble/commands}
+\input{preamble/config}
+
+% ---------- Title info ----------
+\title{Title}
+\author{Jolie Zhu \and Aaron Wang \and Amy Zhang} % what order for names!
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+  \input{sections/00_abstract}
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+% ---------- Body: one file per section ----------
+\input{sections/01_introduction}
+\input{sections/02_topic1}
+\input{sections/03_topic2}
+\input{sections/04_topic3}
+\input{sections/05_conclusion}
+
+% ---------- Back matter ----------
+\bibliographystyle{plain}
+\bibliography{references}
+
+% \appendix
+% \input{sections/A_appendix}
+
+\end{document}
