@@ -1,1 +1,34 @@
 % alphabet, word, code, codeword, 
+Before formalizing error-correcting codes, it's worth pondering why they're even needed in the first place.
+\begin{prose}[Why Use a Codeset?]
+    Suppose that in the above example, the string ``\verb|hi pourya|'' were to be corrupted to ``\verb|hx polyra|''. In natural language, context and the known lexicon provides the necessary error correction. However, computers are not humans. They lack the contextual information and hence unable to naturally infer the intended text. This problem is further exacerbated when machines must process arbitrary data streams of millions of bits long. If every possible string of length $n$ were treated as a valid message, every flipped bit would transform one message into a different, unintended one, leaving the receiver with no way to detect that corruption occurred in the first place.
+\end{prose}
+
+To eliminate this ambiguity, we restrict communication to a chosen subset of valid strings, called codes. The codeset is designed to repair corruption induced in transmission. To analyze them, we need to precisely define some terms.
+
+\begin{definition}[$q$-ary Alphabet and Words]\label{def:alphabet}
+    A $q$-ary alphabet is a finite set $A_q$ consisting of $q$ distinct symbols (eg. $q=2$ is a binary alphabet; $q=26$ is isomorphic to the English alphabet). The space of all possible strings of length $n$ is $\Anq$, and a word of length $n$ is a vector $w\in$ $\Anq$.
+\end{definition}
+
+\begin{definition}[$(n, M, d)$ code $\mathcal{C}$ over $A_q$]\label{def:code}
+    Define $\mathcal{C}\subset \Anq$, as the restricted subset of valid messages of length $n$ over alphabet $A_q$. The notation \[(n, M, d)\] is shorthand to specify \[(\textit{length per word},\quad \textit{size of $\mathcal{C}$},\quad \textit{min. distance of $\mathcal{C}$}).\] An element of $\mathcal{C}$ is called a codeword or code vector.
+\end{definition}
+
+\begin{definition}[Hamming Distance]\label{def:hamming-dist}
+    Given two code vectors $x,y\in \Anq$, the Hamming distance $\Delta(x,y)$ is the number of entries that differ between them.
+\end{definition}
+
+\begin{definition}[Minimum Distance $d$ for code set $\C$]\label{def:min-dist}
+    The smallest distance of any 2 code vectors $x,y \in \C$, where: \[d=\min_{x,y\in \C, x\neq y}\left\{\Delta(x,y)\right\}\]
+\end{definition}
+
+\begin{definition}[Hamming Weight]\label{def:hamming-weight}
+    Given a code vector $x$, its Hamming weight, $\wt$, is the number of non-zero entries defined as $\wt(x)=\Delta(x,\bf{0})$.
+\end{definition}
+
+\begin{definition}[Hamming Ball]\label{def:hamming-ball}
+    Let $\C$ be an arbitrary code set. A Hamming ball is a set of any vectors $y\in \Anq$ centered around a codeword $c\in\C$ where $\Delta(y,c)\leq r$. In other words: $$B_n(c,r)=\left\{y\in \C: \Delta(y,c)\leq r\right\}.$$
+\end{definition}
+\begin{remark}
+    In practice, the code set $\C=\{0,1\}^n$, as machines process in binary. 
+\end{remark}
