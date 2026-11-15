@@ -7,15 +7,15 @@ Before formalizing error-correcting codes, it's worth pondering why they're even
 To eliminate this ambiguity, we restrict communication to a chosen subset of valid strings, called codes. The codeset is designed to repair corruption induced in transmission. To analyze them, we need to precisely define some terms.
 
 \begin{definition}[$q$-ary Alphabet and Words]\label{def:alphabet}
-    A $q$-ary alphabet is a finite set $A_q$ consisting of $q$ distinct symbols (eg. $q=2$ is a binary alphabet; $q=26$ is isomorphic to the English alphabet). The space of all possible strings of length $n$ is $A^n_q$, and a word of length $n$ is a vector $w\in A^n_q$.
+    A $q$-ary alphabet is a finite set $A_q$ consisting of $q$ distinct symbols (eg. $q=2$ is a binary alphabet; $q=26$ is isomorphic to the English alphabet). The space of all possible strings of length $n$ is $\Anq$, and a word of length $n$ is a vector $w\in$ $\Anq$.
 \end{definition}
 
 \begin{definition}[$(n, M, d)$ code $\mathcal{C}$ over $A_q$]\label{def:code}
-    Define $\mathcal{C}\subset A^n_q$, as the restricted subset of valid messages of length $n$ over alphabet $A_q$. The notation \[(n, M, d)\] is shorthand to specify \[(\textit{length per word},\quad \textit{size of $\mathcal{C}$},\quad \textit{min. distance of $\mathcal{C}$}).\] An element of $\mathcal{C}$ is called a codeword or code vector.
+    Define $\mathcal{C}\subset \Anq$, as the restricted subset of valid messages of length $n$ over alphabet $A_q$. The notation \[(n, M, d)\] is shorthand to specify \[(\textit{length per word},\quad \textit{size of $\mathcal{C}$},\quad \textit{min. distance of $\mathcal{C}$}).\] An element of $\mathcal{C}$ is called a codeword or code vector.
 \end{definition}
 
 \begin{definition}[Hamming Distance]\label{def:hamming-dist}
-    Given two code vectors $x,y\in \mathbb{F}^q_n$, the Hamming distance $\Delta(x,y)$ is the number of entries that differ between them.
+    Given two code vectors $x,y\in \Anq$, the Hamming distance $\Delta(x,y)$ is the number of entries that differ between them.
 \end{definition}
 
 \begin{definition}[Minimum Distance $d$ for code set $\C$]\label{def:min-dist}
@@ -27,5 +27,8 @@ To eliminate this ambiguity, we restrict communication to a chosen subset of val
 \end{definition}
 
 \begin{definition}[Hamming Ball]\label{def:hamming-ball}
-    Let $\C=\{0,1\}^n$. A Hamming ball is a set of any vectors $y\in\C$ centered around a codeword $c\in\C$ where $\Delta(y,c)\leq r$. In other words: $$B_n(c,r)=\left\{y\in \C: \Delta(y,c)\leq r\right\}.$$
+    Let $\C$ be an arbitrary code set. A Hamming ball is a set of any vectors $y\in \Anq$ centered around a codeword $c\in\C$ where $\Delta(y,c)\leq r$. In other words: $$B_n(c,r)=\left\{y\in \C: \Delta(y,c)\leq r\right\}.$$
 \end{definition}
+\begin{remark}
+    In practice, the code set $\C=\{0,1\}^n$, as machines process in binary. 
+\end{remark}

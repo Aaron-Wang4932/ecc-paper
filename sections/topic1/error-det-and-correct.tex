@@ -1,4 +1,4 @@
-Suppose that Alice sends a codeword $c\in\mathcal{C}$ across a channel to Bob, the receiver. It is a good assumption that the received message is not the same as the original; suppose Bob receives $y$, which is up to $t$ bits corrupted compared to $c$ (i.e. $\Delta(c,y)\le t$). We will assume in this context that every message is encoded in binary, $x\in\{0,1\}^n=\C$. How does Bob know:
+Suppose that Alice sends a codeword $c\in\mathcal{C}$ across a channel to Bob, the receiver. It is a good assumption that the received message is not the same as the original; suppose Bob receives $y$, which is up to $t$ bits corrupted compared to $c$ (i.e. $\Delta(c,y)\le t$). How does Bob know:
 \begin{enumerate}
     \item If $y$ was corrupted at all? In other words, how do we know $y\notin \mathcal{C}$?
     \item How to recover the original codeword $c$ from $y$ without ambiguity? Typically it is done via nearest-neighbour decoding, where we decode to $\hat{c}$ such that $\Delta(y,\hat{c})$ is minimized.
@@ -6,7 +6,7 @@ Suppose that Alice sends a codeword $c\in\mathcal{C}$ across a channel to Bob, t
 
 
 \begin{theorem}[Error Detection and Correction Thresholds]\label{thm:error-thresholds}
-Let $\mathcal{C} \subseteq A_q^n$ be a code with minimum distance $d$. Then:
+Let $\mathcal{C} \subset A_q^n$ be a code with minimum distance $d$. Then:
 \begin{enumerate}
     \item $\mathcal{C}$ can \textbf{detect} up to $t$ errors if and only if $d \ge t + 1$ (equivalently, $t \le d - 1$).
     \item $\mathcal{C}$ can \textbf{correct} up to $t$ errors if and only if $d \ge 2t + 1$ (equivalently, $t \le \left\lfloor \frac{d-1}{2} \right\rfloor$).
@@ -21,7 +21,7 @@ Let $\mathcal{C} \subseteq A_q^n$ be a code with minimum distance $d$. Then:
     ($\Longrightarrow$) Showing the contrapositive, suppose $d \le t$. Let $c_1, c_2 \in \mathcal{C}$ be distinct codewords with $\Delta(c_1, c_2) = d \le t$. If Alice sends $c_1$ and the transmission process introduces $d$ errors at the exact coordinates where $c_1$ and $c_2$ differ, Bob receives $y = c_2 \in \mathcal{C}$. Since $y$ is a valid codeword, Bob cannot detect that an error occurred.
 
     \item We show the error \textbf{correction} biconditional:\\\\
-    ($\Longleftarrow$) Suppose $d<2t+1$, $d$ being the minimum distance. Let $c_1, c_2\in \C$, where $\Delta(c_1,c_2)=d$. Then there exists a string $x\in\{0,1\}^n$ that acts as a midpoint between $c_1$ and $c_2$, where \[\Delta(x,c_1)\leq t \text{ and } \Delta(x,c_2)\leq t.\]
+    ($\Longleftarrow$) Suppose $d<2t+1$, $d$ being the minimum distance. Let $c_1, c_2\in \C$, where $\Delta(c_1,c_2)=d$. Then there exists a string $x\in\Anq$ that acts as a midpoint between $c_1$ and $c_2$, where \[\Delta(x,c_1)\leq t \text{ and } \Delta(x,c_2)\leq t.\]
     Now consider when Alice sends a message $c_1$, and it gets corrupted to at most $t$ errors, becoming corrupted message $x$. Then Bob, the receiver, cannot tell whether the message came from $c_1$ or $c_2$. It follows that as $d\nless 2t+1$, $t\leq \lfloor \frac{d-1}{2}\rfloor$ must be true.
 
     ($\Longrightarrow$) We will prove this through the theory of Hamming balls. Let the radius of each Hamming ball be the tolerance threshold, $t=\lfloor\frac{d-1}{2}\rfloor$. Let $c_1,c_2\in \C$ be the centers of 2 balls, $B_1(c_1,t) \text{ and } B_2(c_2,t)$. We will show that these 2 balls are disjoint (or to the extreme, touching), meaning the corrupted message $x$ will always be recovered.

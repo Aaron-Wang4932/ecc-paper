@@ -1,7 +1,7 @@
 Now that we have an idea to accurately correct corrupted messages of up to $t$ error bits, how can we extend this to the entire code set $\C$? Additionally, how can we ensure that we can always map any corrupted message $x$ to some codeword $c\in\C$? Geometrically, how could we pack various circles or spheres into our space $\C$ to ensure it covers either all words, or almost all words? We introduce the Sphere-packing Bound Theorem.\\
 
 \begin{theorem}[Sphere Packing Bound]\label{thm:sphere-packing-bound}
-    The cardinality of the code $\C$ is bounded above by $$\frac{2^n}{\sum\limits_{i=1}^t\binom{n}{i}},$$ where $t=\tol$.
+    The cardinality of the code $\C$ is bounded above by $$\frac{q^n}{\sum\limits_{i=1}^t\binom{n}{i}(q-1)^i},$$ where $t=\tol$.
 \end{theorem}
 
 \begin{remark}\label{rem:sphr-pack-perfection}
