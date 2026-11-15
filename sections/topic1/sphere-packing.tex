@@ -46,6 +46,76 @@ Recall that Alice is the sender and Bob is the receiver. It is a good assumption
     But this contradicts our initial condition that $\C$ has a minimum distance $d$, since we have found 2 codewords where the Hamming distance is strictly less. Hence, we have arrived at a contradiction.\\
     $\therefore$ We can recover any corrupted message up to $t=\lfloor\frac{d-1}{2}\rfloor$ bits if $\C$ has a tolerance of $t$.
 \end{proof}
+\begin{remark}\label{rem:sphr-pack-geometry}
+    Sphere packing is a way for us to guarantee that we can correct errors of up to $t$ bits. Using the idea of disjointness, we can actually visualize sphere-packing. Our goal is to pack as many identical spheres into a space, $\mathbb{F}^n_q$, with a codeword centered at each.
+\end{remark}
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+    % --- Easy-to-edit variables ---
+    \def\rad{1.3}
+    \def\centerLabel{$c$}
+    \def\recvLabel{$x$}
+    \def\radLabel{$t$}
+
+    % Circle with transparent shading
+    \filldraw[fill=blue!20, fill opacity=0.45, draw=black, thick] (0,0) circle (\rad);
+
+    % Center dot & label
+    \fill (0,0) circle (1.8pt) node[below=2pt] {\centerLabel};
+
+    % Received word dot & label inside ball
+    \fill (0.85, 0.2) circle (1.8pt) node[below=2pt] {\recvLabel};
+
+    % Top bracket for radius
+    \draw[thick] (0, \rad+0.25) -- (0, \rad+0.38) -- (\rad, \rad+0.38) -- (\rad, \rad+0.25);
+    \node[above=2pt] at (\rad/2, \rad+0.38) {\radLabel};
+\end{tikzpicture}
+\end{center}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+    % --- Easy-to-edit variables ---
+    \def\rad{1.3}
+    \def\sep{1.5} % < 2*rad so they overlap
+    \def\leftLabel{$c_1$}
+    \def\rightLabel{$c_2$}
+    \def\recvLabel{$x$}
+
+    % Two overlapping circles with distinct transparent fills
+    \filldraw[fill=blue!25, fill opacity=0.35, draw=black, thick] (0,0) circle (\rad);
+    \filldraw[fill=red!25, fill opacity=0.35, draw=black, thick] (\sep,0) circle (\rad);
+
+    % Center dots & labels
+    \fill (0,0) circle (1.8pt) node[below=2pt] {\leftLabel};
+    \fill (\sep,0) circle (1.8pt) node[below=2pt] {\rightLabel};
+
+    % Ambiguous point in the intersection
+    \fill (\sep/2, 0.25) circle (1.8pt) node[below=2pt] {\recvLabel};
+\end{tikzpicture}
+\end{center}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+    % --- Easy-to-edit variables ---
+    \def\rad{1.3}
+    \def\sep{2.6} % Equal to 2*rad so circles touch at one point
+    \def\leftLabel{$c_1$}
+    \def\rightLabel{$c_2$}
+    \def\distLabel{$2t$} % Or $d \ge 2t+1$
+
+    % Two tangent circles with distinct transparent fills
+    \filldraw[fill=blue!25, fill opacity=0.35, draw=black, thick] (0,0) circle (\rad);
+    \filldraw[fill=teal!25, fill opacity=0.35, draw=black, thick] (\sep,0) circle (\rad);
+
+    % Center dots & labels
+    \fill (0,0) circle (1.8pt) node[below=2pt] {\leftLabel};
+    \fill (\sep,0) circle (1.8pt) node[below=2pt] {\rightLabel};
+
+    % Top bracket spanning center-to-center distance
+    \draw[thick] (0, \rad+0.25) -- (0, \rad+0.38) -- (\sep, \rad+0.38) -- (\sep, \rad+0.25);
+    \node[above=2pt] at (\sep/2, \rad+0.38) {\distLabel};
+\end{tikzpicture}
+\end{center}
 \textbf{I MIGHT INSERT AN IMAGE SOMEWHERE ABOUT THE SPHERES TO GIVE A BETTER IDEA OF WHY WE WANT A SPHERE PACKING BOUND}
 
 % Sphere-packing bound
