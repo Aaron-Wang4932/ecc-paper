@@ -1,7 +1,7 @@
 Now that we have an idea to accurately correct corrupted messages of up to $t$ error bits, how can we extend this to the entire $q$-ary alphabet, $\Anq$? Additionally, how can we ensure that we can always map any corrupted message $x$ to some codeword $c\in\C$, if that is even possible? 
 
 \begin{remark}\label{rem:sphr-pack-geometry}
-    Sphere packing, where the spheres are Hamming balls, is a way for us to correct such messages. Consider the visuals below, letting $c_1,c_2\in\C$, $y\in\Anq$, and $t$ be our tolerance threshold for correcting.
+    Sphere packing, where the spheres are Hamming balls, is a way for us to correct such messages. Consider the visuals below, letting $c_1,c_2\in\C$, $y\in\Anq$, and $t$ be our tolerance threshold for correcting. (\href{https://math.mit.edu/classes/18.095/2015IAP/lecture6/lect_notes.pdf}{Cite})
     
     % is a way for us to guarantee that we can correct errors of up to $t$ bits. Using Theorem \ref{thm:error-thresholds} part $2$, we can actually visualize sphere-packing. Our goal is to pack as many identical ``spheres'' into the space $\Anq$, with a codeword centered at each. Let $c_1,c_2\in\C$, $y\in\Anq$, and $t$ be our tolerance threshold.
 \end{remark}
@@ -66,5 +66,5 @@ Suppose $y$ is our corrupted message, where $\Delta(c_1,y)\leq t$ (\textbf{Figur
 \end{theorem}
 The derivation of this bound stems from [\textbf{insert Aaron's Theorem}]. Hamming bound allows up to capture the maximum efficiency of an error-correcting code.
 \begin{remark}\label{rem:sphr-pack-perfection}
-    A code is defined as \boxed{\text{perfect}} when the sphere-packing bound becomes an equality. This means that we can gaurantee the correction of any word given that it is within the bounds of the threshold $t=\tol$. An example of this is the Hamming code, which can always be corrected up to $1$ error bit.
+    A code is defined as \boxed{\text{perfect}} when the sphere-packing bound becomes an equality. This means that we can gaurantee the correction of any word given that it is within the bounds of the threshold $t=\tol$. An example of this is the Hamming code, which can always be corrected up to $1$ error bit. (\href{https://feog.github.io/11-coding.pdf}{Cite})
 \end{remark}
