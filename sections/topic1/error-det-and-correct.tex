@@ -20,7 +20,7 @@ Let $\mathcal{C} \subset A_q^n$ be a code with minimum distance $d$. Then:
 
     ($\Longrightarrow$) Showing the contrapositive, suppose $d \le t$. Let $c_1, c_2 \in \mathcal{C}$ be distinct codewords with $\Delta(c_1, c_2) = d \le t$. If Alice sends $c_1$ and the transmission process introduces $d$ errors at the exact coordinates where $c_1$ and $c_2$ differ, Bob receives $y = c_2 \in \mathcal{C}$. Since $y$ is a valid codeword, Bob cannot detect that an error occurred.
 
-    \item We show the error \textbf{correction} biconditional:\\\\
+    \item We show the error \textbf{correction} biconditional: \href{https://www.math.toronto.edu/swastik/courses/rutgers/codes-S16/lec1.pdf}{Cite}\\\\
     ($\Longleftarrow$) Suppose $d<2t+1$, $d$ being the minimum distance. Let $c_1, c_2\in \C$, where $\Delta(c_1,c_2)=d$. Then there exists a string $x\in\Anq$ that acts as a midpoint between $c_1$ and $c_2$, where \[\Delta(x,c_1)\leq t \text{ and } \Delta(x,c_2)\leq t.\]
     Now consider when Alice sends a message $c_1$, and it gets corrupted to at most $t$ errors, becoming corrupted message $x$. Then Bob, the receiver, cannot tell whether the message came from $c_1$ or $c_2$. It follows that as $d\nless 2t+1$, $t\leq \lfloor \frac{d-1}{2}\rfloor$ must be true.
 
@@ -30,7 +30,7 @@ Let $\mathcal{C} \subset A_q^n$ be a code with minimum distance $d$. Then:
         \Delta(c_1,c_2)&\leq \Delta(c_1,x)+\Delta(x,c_2),\quad \text{(by triangle inequality)}\\
         &=\Delta(x,c_1)+\Delta(x,c_2)\\
         &=2\cdot\left\lfloor\frac{d-1}{2}\right\rfloor\\
-        &\leq d-1=d
+        &\leq d-1<d
     \end{align*}
     But this contradicts our initial condition that $\C$ has a minimum distance $d$, since we have found 2 codewords where the Hamming distance is strictly less. Hence, we have arrived at a contradiction, as required.
     
