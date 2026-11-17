@@ -15,19 +15,19 @@ To eliminate this ambiguity, we restrict communication to a chosen subset of val
 \end{definition}
 
 \begin{definition}[Hamming Distance]\label{def:hamming-dist}
-    Given two code vectors $x,y\in \Anq$, the Hamming distance $\Delta(x,y)$ is the number of entries that differ between them.
+    Given two code vectors $x,y\in \Anq$, the Hamming distance $\Delta(x,y)$ is the number of entries that differ between them. (\href{https://www.math.toronto.edu/swastik/courses/rutgers/codes-S16/lec1.pdf}{Cite})
 \end{definition}
 
 \begin{definition}[Minimum Distance $d$ for code set $\C$]\label{def:min-dist}
-    The smallest distance of any 2 code vectors $x,y \in \C$, where: \[d=\min_{x,y\in \C, x\neq y}\left\{\Delta(x,y)\right\}\]
+    The smallest distance of any 2 code vectors $x,y \in \C$, where \href{https://www.math.toronto.edu/swastik/courses/rutgers/codes-S16/lec1.pdf}{(Cite)}: \[d=\min_{x,y\in \C, x\neq y}\left\{\Delta(x,y)\right\}\] 
 \end{definition}
 
 \begin{definition}[Hamming Weight]\label{def:hamming-weight}
-    Given a code vector $x$, its Hamming weight, $\wt$, is the number of non-zero entries defined as $\wt(x)=\Delta(x,\bf{0})$.
+    Given a code vector $x$, its Hamming weight, $\wt$, is the number of non-zero entries defined as $\wt(x)=\Delta(x,\bf{0})$. \href{https://www.math.toronto.edu/swastik/courses/rutgers/codes-S16/lec1.pdf}{(Cite)}
 \end{definition}
 
 \begin{definition}[Hamming Ball]\label{def:hamming-ball}
-    Let $\C$ be an arbitrary code set. A Hamming ball is a set of any vectors $y\in \Anq$ centered around a codeword $c\in\C$ where $\Delta(y,c)\leq r$. In other words: $$B_n(c,r)=\left\{y\in \C: \Delta(y,c)\leq r\right\}.$$
+    Let $\C$ be an arbitrary code set. A Hamming ball is a set of any vectors $y\in \Anq$ centered around a codeword $c\in\C$ where $\Delta(y,c)\leq r$. In other words: \href{https://www.math.toronto.edu/swastik/courses/rutgers/codes-S16/lec1.pdf}{(Cite)} $$B_n(c,r)=\left\{y\in \C: \Delta(y,c)\leq r\right\}.$$
 \end{definition}
 \begin{remark}
     In practice, the code set $\C=\{0,1\}^n$, as machines process in binary. 
