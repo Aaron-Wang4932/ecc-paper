@@ -84,9 +84,10 @@ We may now prove the Sphere-Packing Bound:
 Hamming bound allows up to capture the maximum efficiency of an error-correcting code. The derivation is described below.
 \begin{proof}
     \mbox{}\\
+    \href{https://www.math.toronto.edu/swastik/courses/rutgers/codes-S16/lec1.pdf}{[Cite]}\\
     Let $r=t=\tol$. By \textbf{Theorem} \ref{thm:error-thresholds} Part $2$, as well as our visuals from \textbf{Bridging the Gap: From Algebraic to Geometric}, the following must hold: 
     \begin{equation}
-        | \bigcup\limits_{c\in\C}B_n(c,r) |=\sum\limits_{c\in\C}B_n(c,r)=|\C||B_n(c,r)|, \text{ for some arbitrary $c\in\C$} \label{eq:ball-union}
+        | \bigcup\limits_{c\in\C}B_n(c,r) |=\sum\limits_{c\in\C}|B_n(c,r)|=|\C||B_n(c,r)|, \text{ for some arbitrary $c\in\C$} \label{eq:ball-union}
     \end{equation}
     Since we have defined $\bigcup\limits_{c\in\C}B_n(c,r)\subseteq \Anq$, and $|\Anq|=q^n$ (as $\Anq$ is a field), it is true that:
     \begin{equation}
@@ -103,5 +104,5 @@ Hamming bound allows up to capture the maximum efficiency of an error-correcting
 
 
 \begin{remark}\label{rem:sphr-pack-perfection}
-    A code is defined as \boxed{\text{perfect}} when the sphere-packing bound becomes an equality. This means that we can gaurantee the correction of any word given that it is within the bounds of the threshold $t=\tol$. An example of this is the Hamming code, which can always be corrected up to $1$ error bit. (\href{https://feog.github.io/11-coding.pdf}{Cite})
+    A code is defined as \boxed{\text{perfect}} when the sphere-packing bound becomes an equality. This means that we can guarantee the correction of any word given that it is within the bounds of the threshold $t=\tol$. An example of this is the Hamming code, which can always be corrected up to $1$ error bit. (\href{https://feog.github.io/11-coding.pdf}{Cite})
 \end{remark}
