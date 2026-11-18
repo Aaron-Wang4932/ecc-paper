@@ -1,4 +1,4 @@
-In the previous subsection, we established that a code $\C \subseteq \Anq$ can unambiguously correct up to $t = \tol$ errors. We extend this notion geometrically: we want to design an efficient $t$-error-correcting code by packing as many non-overlapping Hamming balls of radius $t$ (centered at each codeword) as possible into the finite ambient space $\Anq$.
+In the previous subsection, we established that a code $\C \subset \Anq$ can unambiguously correct up to $t = \tol$ errors. We extend this notion geometrically: we want to design an efficient $t$-error-correcting code by packing as many non-overlapping Hamming balls of radius $t$ (centered at each codeword) as possible into the finite ambient space $\Anq$.
 
 \begin{prose}[Bridging the Gap: From Algebraic to Geometric]
     Consider the following visuals, where each sphere is a Hamming ball. We let $c_1, c_2\in\mathcal{C}$. Additionally let $y\in\Anq$ be our corrupted message, and $t$ be our tolerance threshold for error correcting: (\href{https://math.mit.edu/classes/18.095/2015IAP/lecture6/lect_notes.pdf}{Cite})
@@ -16,7 +16,7 @@ In the previous subsection, we established that a code $\C \subseteq \Anq$ can u
                 \draw[thick] (0, \rad+0.25) -- (0, \rad+0.38) -- (\rad, \rad+0.38) -- (\rad, \rad+0.25);
                 \node[above=2pt] at (\rad/2, \rad+0.38) {\radLabel};
             \end{tikzpicture}
-            \captionof{figure}{One sphere}
+            \captionof{figure}{Single sphere}
             \label{fig:ball}
         \end{minipage}\hfill
         \begin{minipage}[b]{0.33\textwidth}
@@ -78,7 +78,7 @@ Before we can tackle the Sphere-Packing Bound, we must first analyze the Hamming
 \end{proof}
 We may now prove the Sphere-Packing Bound:
 \begin{theorem}[Sphere-Packing Bound]\label{thm:sphere-packing-bound}
-    Let $\C \subset \Anq$ be a $q$-ary $(n, M, d)$-code, and let $t = \tol$. Then the cardinality of $\C$ is bounded above by
+    Let $\C \subset \Anq$ be a $q$-ary $(n, M, d)$-code, and let $t = \tol$. Then the size of code $\C$ is bounded above by
     $$M = |\C| \leq \frac{q^n}{\sum\limits_{i=0}^{t} \binom{n}{i}(q-1)^i}.$$
 \end{theorem}
 The derivation of this bound stems from \textbf{Lemma \ref{lem:ballz}}. Hamming bound allows up to capture the maximum efficiency of an error-correcting code.
