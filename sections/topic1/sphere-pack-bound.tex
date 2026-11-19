@@ -96,7 +96,7 @@ Hamming bound allows up to capture the maximum efficiency of an error-correcting
     Then we can derive the upper bound like so:
     \begin{align*}
         | \bigcup\limits_{c\in\C}B_n(c,r)| &= |\C||B_n(c,r)| \leq q^n \\
-        \implies |C| &\leq \frac{q^n}{|B_n(c,r)|} && \text{from (\ref{eq:ball-union} and (\ref{eq:ball-ineq})}\\
+        \implies |C| &\leq \frac{q^n}{|B_n(c,r)|} && \text{from (\ref{eq:ball-union}) and (\ref{eq:ball-ineq})}\\
         \implies |C| &\leq \frac{q^n}{\sum\limits_{i=0}^r\binom{n}{i}(q-1)^i} && \text{by \textbf{Lemma} \ref{lem:ballz}}\\
         \implies |C| &\leq \frac{q^n}{\sum\limits_{i=0}^t\binom{n}{i}(q-1)^i}
     \end{align*}
