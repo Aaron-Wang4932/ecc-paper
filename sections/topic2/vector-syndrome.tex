@@ -1,7 +1,7 @@
 \begin{definition}[Vector Syndrome]\label{def:vec-syndrome}
     For any vector $y\in\Anq$, the syndrome of $y$, $S(y)$, is:
     $$S(y)=Hy^T=yH^T$$
-    where $H$ is a check matrix for $\C$. It follows that when $y\in\C$ is a codeword, $S(y)=0$.
+    where $H$ is a check matrix for $\C$. It follows that when $y\in\C$ is a codeword, $S(y)=0$. \href{https://cseweb.ucsd.edu/classes/fa21/ece259-a/Lectures/lecture06-handout.pdf}{\colorbox{yellow}{[cite]}}
 \end{definition}
 
 \begin{lemma}
@@ -15,4 +15,4 @@
         Consider $S(u)-S(v)=Hu^T-Hv^T=H(u-v)^T=S(u-v)$. We know, however, that the syndromes are equal, so $S(u-v)=0$, which means $u-v\in\C$. By \textbf{Lemma} \ref{lem:t2-a-b}, we can say that $u,v$ come from the same coset of $\C$.
     \end{proof}
 \end{quote}
-\textbf{side note: i could have done this through one iff, except i didn't have a lemma for S(u-v)=0 iff u-v is c. should i make a lemma for that as well?}
+% \textbf{side note: i could have done this through one iff, except i didn't have a lemma for S(u-v)=0 iff u-v is c. should i make a lemma for that as well?}
