@@ -1,2 +1,49 @@
-% amy do this plz
-amy do this plz
+\begin{prose}[Bounding the Size of a Code]
+Given a fixed block of code with length $n$ and minimum distance $d$, increasing the number of codewords allows for more distinct messages to be represented, meanwhile the mandate for a large
+minimum distance forces those codewords to remain sufficiently separated. The Singleton bound gives a simple upper bound on the number of codewords that can satisfy both requirements of set length and minimum distance.
+\end{prose}
+
+\begin{theorem}[Singleton Bound]\label{thm:singleton}
+Let $\C\subset\Anq$ be a $q$-ary $(n,M,d)$ code. Then 
+\href{https://www.cs.cmu.edu/~venkatg/teaching/codingtheory/notes/notes4.pdf}
+{\colorbox{yellow}{[cite]}}
+\[
+    M\leq q^{\,n-d+1}.
+\]
+\end{theorem}
+
+\begin{proof}
+    \mbox{}\\
+    Suppose on the contrary that $M>q^{\,n-d+1}$.
+
+    Consider only the first $n-d+1$ coordinates of every codeword in $\C$.
+    Since each coordinate can take one of $q$ possible symbols, there are only $q^{\,n-d+1}$
+    possible strings in these positions.
+
+    Since $\C$ contains more than $q^{\,n-d+1}$ codewords, then by pigeonhole principle, there must exist two distinct codewords
+    $c_1,c_2\in\C$ that agree on all of their first $n-d+1$ coordinates.
+
+    There are then only
+    \[
+        n-(n-d+1)=d-1
+    \]
+    coordinates remaining in which $c_1$ and $c_2$ can differ. Therefore,
+    \[
+        \Delta(c_1,c_2)\leq d-1<d.
+    \]
+    However, by \textbf{Definition} \ref{def:min-dist}, any two distinct codewords in $\C$ must
+    have Hamming distance of at least $d$. This is a contradiction. Therefore,
+    \[
+        M\leq q^{\,n-d+1}.
+    \]
+\end{proof}
+
+\begin{example}[Applying the Singleton Bound]\label{ex:singleton}
+Consider a binary $(5,M,3)$ code. Here $q=2$, $n=5$, and $d=3$.
+By \cref{thm:singleton},
+\[
+    M\leq 2^{5-3+1}=2^3=8.
+\]
+This means that any binary code of length $5$ and minimum distance $3$ can contain
+at most $8$ codewords.
+\end{example}
