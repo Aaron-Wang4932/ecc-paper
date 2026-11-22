@@ -1,0 +1,18 @@
+\begin{definition}[Vector Syndrome]\label{def:vec-syndrome}
+    For any vector $y\in\Anq$, the syndrome of $y$, $S(y)$, is:
+    $$S(y)=Hy^T=yH^T$$
+    where $H$ is a check matrix for $\C$. It follows that when $y\in\C$ is a codeword, $S(y)=0$. \href{https://cseweb.ucsd.edu/classes/fa21/ece259-a/Lectures/lecture06-handout.pdf}{\colorbox{yellow}{[cite]}}
+\end{definition}
+
+\begin{lemma}
+    $2$ vectors are in the same coset of $\C$ if and only if they have the same vector syndrome.
+\end{lemma}
+\begin{quote}
+    \begin{proof}
+        \mbox{}\\
+        $(\implies)$ Suppose vectors $u,v$ are in the same coset of $\C$. By \textbf{Lemma} \ref{lem:t2-a-b}, $u-v\in\C$ holds. Let the codeword that $u-v$ represents be $c\in\C$. Then $S(u-v)=S(c)=0$.\\
+        $(\impliedby)$ Suppose vectors $u,v$ have the same vector syndrome, so: $$S(u)=Hu^T=Hv^T=S(v)$$
+        Consider $S(u)-S(v)=Hu^T-Hv^T=H(u-v)^T=S(u-v)$. We know, however, that the syndromes are equal, so $S(u-v)=0$, which means $u-v\in\C$. By \textbf{Lemma} \ref{lem:t2-a-b}, we can say that $u,v$ come from the same coset of $\C$.
+    \end{proof}
+\end{quote}
+% \textbf{side note: i could have done this through one iff, except i didn't have a lemma for S(u-v)=0 iff u-v is c. should i make a lemma for that as well?}
