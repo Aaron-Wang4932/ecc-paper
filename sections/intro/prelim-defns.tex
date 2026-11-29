@@ -14,6 +14,14 @@ To eliminate this ambiguity, we restrict communication to a chosen subset of val
     Define $\mathcal{C}\subset \Anq$, as the restricted subset of valid messages of length $n$ over alphabet $A_q$. The notation \[(n, M, d)\] is shorthand to specify \[(\textit{length per word},\quad \textit{size of $\mathcal{C}$},\quad \textit{min. distance of $\mathcal{C}$}).\] An element of $\mathcal{C}$ is called a codeword or code vector.
 \end{definition}
 
+\begin{definition}[Linear code $(n,k,d)_q$]\label{def:linear-code}
+    A type of code $\C$ that is defined over an alphabet that is also a finite field. This alphabet will be denoted as $\mathbb{F}_q$, where $q$ must be a prime power. That means $\C\subset\mathbb{F}_q^n$. The notation is the exact same as a generic code, except with prime power $q$ specified.
+\end{definition}
+\begin{remark}
+    A property of linear codes is that for any $\forall c_1,c_2 \in\C,\forall a_1,a_2\in\mathbb{F}_q$, $a_1c_2+a_2c_2\in\C$.
+\end{remark}
+\href{https://www.cs.cmu.edu/~venkatg/teaching/codingtheory/notes/notes1.pdf}{\colorbox{yellow}{[cite linear codes from CMU]}}
+
 \begin{definition}[Hamming Distance]\label{def:hamming-dist}
     Given two code vectors $x,y\in \Anq$, the Hamming distance $\Delta(x,y)$ is the number of entries that differ between them. (\href{https://www.math.toronto.edu/swastik/courses/rutgers/codes-S16/lec1.pdf}{\colorbox{yellow}{[cite]}})
 \end{definition}

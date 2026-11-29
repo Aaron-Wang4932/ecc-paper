@@ -1,19 +1,19 @@
 \begin{definition}[Coset]\label{def:coset}
-    Given an $(n,k)$ linear code $\C$ over $A_q$, a coset of $a$ with respect to $\C$, is the following \href{https://cseweb.ucsd.edu/classes/fa21/ece259-a/Lectures/lecture06-handout.pdf}{\colorbox{yellow}{[cite]}}: $$a+\C=\{a+c : c\in \C\}$$
+    Given a $(n,k,d)_q$ linear code $\C$ over $\mathbb{F}_q$, a coset of $a$ with respect to $\C$, is the following \href{https://cseweb.ucsd.edu/classes/fa21/ece259-a/Lectures/lecture06-handout.pdf}{\colorbox{yellow}{[cite]}}: $$a+\C=\{a+c : c\in \C\}$$
 \end{definition}
 
 \begin{lemma}\label{lem:t2-belongs}
-    Every vector in $\Anq$ belongs to some coset of $\C$.
+    Every vector in $\mathbb{F}_q^n$ belongs to some coset of $\C$.
 \end{lemma}
 \begin{quote}
     \begin{proof}
         \mbox{}\\
-        Consider $0\in \C$, as $\C$ is a subspace. For any $a\in\Anq$, we have that $a+0=a\in a+\C$.
+        Consider $0\in \C$, as $\C$ is a subspace. For any $a\in\mathbb{F}_q^n$, we have that $a+0=a\in a+\C$.
     \end{proof}
 \end{quote}
 
 \begin{lemma}\label{lem:t2-a-b}
-    $2$ vectors $a,b\in\Anq$ are in the same coset of $\C$ if and only if $a-b\in\C$.
+    $2$ vectors $a,b\in\mathbb{F}_q^n$ are in the same coset of $\C$ if and only if $a-b\in\C$.
 \end{lemma}
 \begin{quote}
     \begin{proof}
