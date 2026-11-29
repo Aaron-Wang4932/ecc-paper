@@ -1,0 +1,32 @@
+We conclude our discussion of linear codes by considering the relationship between a codeset and the vectors that are orthogonal to it. This is especially useful when studying codes for which the generator and parity-check matrices are interchangeable. \href{https://www.cs.cmu.edu/~venkatg/teaching/codingtheory/notes/notes1.pdf}{[Cite]}
+
+\begin{definition}[Dot Product and Orthogonality]\label{def:t2-dot-product}
+    For vectors $\mathbf{u}=(u_1,\ldots,u_n)$ and $\mathbf{v}=(v_1,\ldots,v_n)$ in $\Fq^n$, define \href{https://www.cs.cmu.edu/~venkatg/teaching/codingtheory/notes/notes1.pdf}{[Cite]}
+    \[\mathbf{u}\cdot\mathbf{v}=\sum_{i=1}^n u_iv_i\in\Fq.\]
+    The vectors are orthogonal if $\mathbf{u}\cdot\mathbf{v}=0$. In the binary case, the sum is evaluated modulo $2$.
+\end{definition}
+
+\begin{definition}[Dual Code]\label{def:t2-dual-code}
+    Given an $(n,k)_q$ linear code $\C$, its dual code, denoted $\C^\perp$, is the set of all vectors orthogonal to every codeword of $\C$: \href{https://www.cs.cmu.edu/~venkatg/teaching/codingtheory/notes/notes1.pdf}{[Cite]}
+    \[\C^\perp=\{\mathbf{u}\in\Fq^n:\mathbf{u}\cdot\mathbf{c}=0\text{ for all }\mathbf{c}\in\C\}.\]
+\end{definition}
+
+\begin{proposition}[Generator and Parity-Check Matrices of the Dual]\label{prop:t2-dual-matrices}
+    If $G$ and $H$ are respectively the generator and parity-check matrices of an $(n,k)_q$ linear code $\C$, then $\C^\perp$ is an $(n,n-k)_q$ linear code, with generator matrix $H$ and parity-check matrix $G$. Moreover, $(\C^\perp)^\perp=\C$. \href{https://www.cs.cmu.edu/~venkatg/teaching/codingtheory/notes/notes1.pdf}{[Cite]} \href{https://www.math.columbia.edu/~goldfeld/Syndrome%20Decoding.pdf}{[Cite]}
+\end{proposition}
+\begin{proof}
+    Let $\mathbf{g}_1,\ldots,\mathbf{g}_k$ be the rows of $G$. Since these rows form a basis for $\C$, a vector $\mathbf{u}\in\Fq^n$ is orthogonal to every codeword if and only if it is orthogonal to each $\mathbf{g}_i$. Hence
+    \[\C^\perp=\{\mathbf{u}\in\Fq^n:G\mathbf{u}^{\mathsf{T}}=\mathbf{0}\}.\]
+    This is a subspace of $\Fq^n$. Since $\rank(G)=k$, by rank-nullity we have $\dim(\C^\perp)=n-k$, and $G$ is a parity-check matrix for $\C^\perp$.
+
+    Each row of $H$ is orthogonal to every codeword in $\C$ (by the defining property of a parity-check matrix). Since $H$ has $n-k$ linearly independent rows, those rows form a basis for $\C^\perp$. It follows that $H$ is a generator matrix for $\C^\perp$. Finally, applying the description of the dual again,
+    \[(\C^\perp)^\perp=\{\mathbf{v}\in\Fq^n:H\mathbf{v}^{\mathsf{T}}=\mathbf{0}\}=\C.\]
+\end{proof}
+
+\begin{definition}[Self-Dual Code]\label{def:t2-self-dual}
+    A linear code $\C$ is self-dual if $\C=\C^\perp$. \href{https://www.cs.cmu.edu/~venkatg/teaching/codingtheory/notes/notes1.pdf}{[Cite]}
+\end{definition}
+
+By \textbf{Proposition} \ref{prop:t2-dual-matrices}, a self-dual code necessarily satisfies $k=n-k$, or $n=2k$. Note that orthogonality over a finite field does not behave quite like orthogonality over $\R$: a non-zero vector may be orthogonal to itself (e.g. $(1,1)\cdot(1,1)=0$ over $\Ftwo$). Thus it is possible for a linear code to equal its own dual. \href{https://www.cs.cmu.edu/~venkatg/teaching/codingtheory/notes/notes1.pdf}{[Cite]}
+
+Having seen a family of perfect codes and introduced self-duality, we are now equipped to study the binary Golay codes in the next section, for which these two notions are particularly relevant. \href{https://www.cs.cmu.edu/~venkatg/teaching/codingtheory/notes/notes1.pdf}{[Cite]}

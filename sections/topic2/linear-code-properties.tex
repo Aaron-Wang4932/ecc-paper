@@ -1,0 +1,13 @@
+\textbf{Definition} \ref{def:linear-code} describes what a linear code is. For a linear code, we require not only that the alphabet be a finite field $\Fq$, but that the codeset $\C$ itself be a subspace of $\Fq^n$. Hence, for any $\mathbf{c}_1,\mathbf{c}_2\in\C$ and $\alpha\in\Fq$, we have $\alpha\mathbf{c}_1+\mathbf{c}_2\in\C$. Throughout this section, let $(n,k,d)_q$ denote a $k$-dimensional linear code of length $n$ and minimum distance $d$ over $\Fq$. Since each codeword is uniquely expressed as a linear combination of $k$ basis vectors, each coefficient having $q$ possible values, we have $|\C|=q^k$. We omit $d$ from the notation when it is not relevant. \href{https://www.cs.cmu.edu/~venkatg/teaching/codingtheory/notes/notes1.pdf}{[Cite]}
+
+In our discussion of general codes, computing the minimum distance required us to consider pairs of distinct codewords. For a linear code, however, we can instead consider the Hamming weights of individual codewords.
+
+\begin{lemma}[Minimum Distance of a Linear Code]\label{lem:t2-min-weight}
+    Given a linear code $\C$ with at least two codewords, its minimum distance is the smallest Hamming weight of a non-zero codeword in $\C$. \href{https://www.cs.cmu.edu/~venkatg/teaching/codingtheory/notes/notes1.pdf}{[Cite]}\href{https://pages.mtu.edu/~tonchev/Coding-Theory-Tohoku-June-09.pdf}{[Cite]}
+    \[d=\min_{\substack{\mathbf{c}\in\C\\\mathbf{c}\neq\mathbf{0}}}\{\wt(\mathbf{c})\}.\]
+\end{lemma}
+\begin{proof}
+    For any $\mathbf{x},\mathbf{y}\in\C$, a coordinate of $\mathbf{x}-\mathbf{y}$ is non-zero precisely when the corresponding coordinates of $\mathbf{x}$ and $\mathbf{y}$ differ. By \textbf{Definition} \ref{def:hamming-weight},
+    \[\Delta(\mathbf{x},\mathbf{y})=\wt(\mathbf{x}-\mathbf{y}).\]
+    Since $\C$ is a subspace, if $\mathbf{x}\neq\mathbf{y}$, then $\mathbf{x}-\mathbf{y}$ is a non-zero codeword in $\C$. Conversely, every non-zero $\mathbf{c}\in\C$ occurs as such a difference, namely $\mathbf{c}-\mathbf{0}$. Thus the set of distances between distinct codewords is exactly the set of weights of non-zero codewords, and their minima are equal.
+\end{proof}

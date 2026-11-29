@@ -1,49 +1,22 @@
-\section{Topic 2 Title}\label{sec:topic2}
+\section{Linear Codes and Syndrome Decoding}\label{sec:topic2}
 
-% ---------------- Prose ----------------
-\begin{prose}[Overview]
-  % Plain-text chunk.
-\end{prose}
+The bounds established in the previous section give us an understanding of how large a code can be for a given minimum distance $d$. The next question is how to actually construct such codes and recover codewords that have been corrupted. We turn our attention to linear codes, which makes use of the structure of fields and vector space for encoding and decoding.
 
-% ---------------- Subsection ----------------
+\subsection{Linear Code Properties}\label{subsec:t2-linear-properties}
+\input{sections/topic2/linear-code-properties}
+
+% Insert the generator and parity-check matrix subsection here (Amy).
+
 \subsection{Cosets}\label{subsec:t2-lemmas}
 \input{sections/topic2/cosets}
 
 \subsection{Vector Syndromes}\label{subsec:t2-syndromes}
 \input{sections/topic2/vector-syndrome}
 
-% \begin{example}\label{ex:t2-1}
-%   % Example text.
-% \end{example}
+% Insert the general syndrome decoding procedure here (Jolie).
 
-% \begin{lemma}[Name]\label{lem:t2-1}
-%   % Lemma statement.
-% \end{lemma}
-% \begin{proof}
-%   % Proof of the lemma.
-% \end{proof}
+\subsection{Hamming Codes}\label{subsec:t2-hamming}
+\input{sections/topic2/hamming-codes}
 
-% \begin{theorem}[Name]\label{thm:t2-1}
-%   % Theorem statement.
-% \end{theorem}
-% \begin{proof}
-%   % Proof of the theorem.
-% \end{proof}
-
-% \begin{corollary}\label{cor:t2-1}
-%   % Corollary statement.
-% \end{corollary}
-% \begin{proof}
-%   % Proof of the corollary.
-% \end{proof}
-
-% \begin{proposition}\label{prop:t2-1}
-%   % Proposition statement.
-% \end{proposition}
-% \begin{proof}
-%   % Proof of the proposition.
-% \end{proof}
-
-% \begin{remark}\label{rem:t2-1}
-%   % Remark text.
-% \end{remark}
+\subsection{Dual Codes}\label{subsec:t2-dual}
+\input{sections/topic2/dual-codes}
