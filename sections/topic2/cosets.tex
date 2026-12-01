@@ -1,21 +1,24 @@
-By organizing the entire ambient space $\Fq^n$ into translations of $\C$, which will later allow us to characterize the possible errors in a received word. \href{https://cseweb.ucsd.edu/classes/fa21/ece259-a/Lectures/lecture06-handout.pdf}{[Cite]}
+By organizing the entire ambient space $\Fq^n$ into translations of $\C$, which will later allow us to characterize the possible errors in a received word.
 
 \begin{definition}[Coset]\label{def:coset}
-    Let $\C$ be an $(n,k)_q$ linear code and $\mathbf{a}\in\Fq^n$. The coset of $\mathbf{a}$ with respect to $\C$ is defined as \href{https://cseweb.ucsd.edu/classes/fa21/ece259-a/Lectures/lecture06-handout.pdf}{[Cite]}
+    Let $\C$ be an $(n,k)_q$ linear code and $\mathbf{a}\in\Fq^n$. The coset of $\mathbf{a}$ with respect to $\C$ is defined as \href{https://cseweb.ucsd.edu/classes/fa21/ece259-a/Lectures/lecture06-handout.pdf}{\colorbox{yellow}{[cite]}}
     \[\mathbf{a}+\C=\{\mathbf{a}+\mathbf{c}:\mathbf{c}\in\C\}.\]
 \end{definition}
 
-To generate a coset, we add the same fixed vector to each codeword of $\C$. This operation is reversible (by subtracting $\mathbf{a}$), so every coset contains exactly $q^k$ vectors. In particular, $\mathbf{0}+\C=\C$ is called the \defn{trivial coset}. \href{https://www.math.columbia.edu/~goldfeld/Syndrome%20Decoding.pdf}{[Cite]}
+% To generate a coset, we add the same fixed vector to each codeword of $\C$. This operation is reversible (by subtracting $\mathbf{a}$), so every coset contains exactly $q^k$ vectors. 
+\begin{remark}
+    $\mathbf{0}+\C=\C$ is called the \defn{trivial coset}. \href{https://www.math.columbia.edu/~goldfeld/Syndrome%20Decoding.pdf}{\colorbox{yellow}{[cite]}} 
+\end{remark}
 
 \begin{lemma}\label{lem:t2-belongs}
-    Every vector in $\Fq^n$ belongs to some coset of $\C$. \href{https://cseweb.ucsd.edu/classes/fa21/ece259-a/Lectures/lecture06-handout.pdf}{[Cite]}
+    Every vector in $\Fq^n$ belongs to some coset of $\C$. \href{https://cseweb.ucsd.edu/classes/fa21/ece259-a/Lectures/lecture06-handout.pdf}{\colorbox{yellow}{[cite]}}
 \end{lemma}
 \begin{proof}
     Since $\C$ is a subspace, $\mathbf{0}\in\C$. For any $\mathbf{a}\in\Fq^n$, it follows that $\mathbf{a}+\mathbf{0}=\mathbf{a}\in\mathbf{a}+\C$.
 \end{proof}
 
 \begin{lemma}\label{lem:t2-a-b}
-    Two vectors $\mathbf{a},\mathbf{b}\in\Fq^n$ belong to the same coset of $\C$ if and only if $\mathbf{a}-\mathbf{b}\in\C$. \href{https://cseweb.ucsd.edu/classes/fa21/ece259-a/Lectures/lecture06-handout.pdf}{[Cite]}
+    Two vectors $\mathbf{a},\mathbf{b}\in\Fq^n$ belong to the same coset of $\C$ if and only if $\mathbf{a}-\mathbf{b}\in\C$. \href{https://cseweb.ucsd.edu/classes/fa21/ece259-a/Lectures/lecture06-handout.pdf}{\colorbox{yellow}{[cite]}}
 \end{lemma}
 \begin{proof}
     $(\implies)$ Suppose $\mathbf{a},\mathbf{b}$ belong to the same coset $\mathbf{v}+\C$. Then for some $\mathbf{c}_1,\mathbf{c}_2\in\C$,
@@ -27,7 +30,7 @@ To generate a coset, we add the same fixed vector to each codeword of $\C$. This
 \end{proof}
 
 \begin{lemma}[Partition of the Ambient Space]\label{lem:t2-coset-partition}
-    Any two cosets of $\C$ are either identical or disjoint. Consequently, the distinct cosets of an $(n,k)_q$ linear code partition $\Fq^n$ into $q^{n-k}$ sets. \href{https://cseweb.ucsd.edu/classes/fa21/ece259-a/Lectures/lecture06-handout.pdf}{[Cite]}
+    Any two cosets of $\C$ are either identical or disjoint. Consequently, the distinct cosets of an $(n,k)_q$ linear code partition $\Fq^n$ into $q^{n-k}$ sets. \href{https://cseweb.ucsd.edu/classes/fa21/ece259-a/Lectures/lecture06-handout.pdf}{\colorbox{yellow}{[cite]}}
 \end{lemma}
 \begin{proof}
     Suppose $\mathbf{a}+\C$ and $\mathbf{b}+\C$ have a common element $\mathbf{z}$. Then there exist $\mathbf{c}_1,\mathbf{c}_2\in\C$ such that
@@ -39,11 +42,11 @@ To generate a coset, we add the same fixed vector to each codeword of $\C$. This
 \end{proof}
 
 \begin{definition}[Coset Leader]\label{def:coset-leader}
-    A coset leader $\mathbf{a}_i$ is a chosen vector of minimum Hamming weight in its coset. In the event that multiple vectors attain this minimum, we choose one of them arbitrarily. The leader of the trivial coset is necessarily $\mathbf{0}$. \href{https://cseweb.ucsd.edu/classes/fa21/ece259-a/Lectures/lecture06-handout.pdf}{[Cite]}
+    A coset leader $\mathbf{a}_i$ is a chosen vector of minimum Hamming weight in its coset. In the event that multiple vectors attain this minimum, we choose one of them arbitrarily. The leader of the trivial coset is necessarily $\mathbf{0}$. \href{https://cseweb.ucsd.edu/classes/fa21/ece259-a/Lectures/lecture06-handout.pdf}{\colorbox{yellow}{[cite]}}
 \end{definition}
 
 \paragraph{Constructing Cosets.}
-We can generate all distinct cosets, together with their leaders by an iterative construction. \href{https://www.math.columbia.edu/~goldfeld/Syndrome%20Decoding.pdf}{[Cite]}
+We can generate all distinct cosets, together with their leaders by an iterative construction. \href{https://www.math.columbia.edu/~goldfeld/Syndrome%20Decoding.pdf}{\colorbox{yellow}{[cite]}}
 \begin{enumerate}
     \item Begin with the trivial coset $\mathbf{a}_0+\C=\C$, where $\mathbf{a}_0=\mathbf{0}$.
     \item If there remain vectors of $\Fq^n$ not contained in any constructed coset, choose one of minimum Hamming weight, say $\mathbf{a}_i$.
@@ -52,11 +55,11 @@ We can generate all distinct cosets, together with their leaders by an iterative
 By \textbf{Lemma} \ref{lem:t2-coset-partition}, every new coset is disjoint from those already constructed. Thus, all vectors in the new coset were available at the selection step, making $\mathbf{a}_i$ a coset leader. The procedure terminates after exactly $q^{n-k}$ cosets.
 
 \begin{definition}[Standard Array]\label{def:standard-array}
-    The standard array of a linear code $\C$ arranges the vectors of $\Fq^n$ into $q^{n-k}$ rows and $q^k$ columns. Its first row lists the codewords, beginning with $\mathbf{0}$; each subsequent row is obtained by adding a distinct non-zero coset leader to this first row. \href{https://cseweb.ucsd.edu/classes/fa21/ece259-a/Lectures/lecture06-handout.pdf}{[Cite]}
+    The standard array of a linear code $\C$ arranges the vectors of $\Fq^n$ into $q^{n-k}$ rows and $q^k$ columns. Its first row lists the codewords, beginning with $\mathbf{0}$; each subsequent row is obtained by adding a distinct non-zero coset leader to this first row. \href{https://cseweb.ucsd.edu/classes/fa21/ece259-a/Lectures/lecture06-handout.pdf}{\colorbox{yellow}{[cite]}}
 \end{definition}
 
 \begin{example}[Construction of a Standard Array]\label{ex:t2-standard-array}
-    Consider the binary linear code $\C=\{000,111\}$, i.e. the length-$3$ repetition code. \href{https://www.cs.cmu.edu/~venkatg/teaching/codingtheory/notes/notes1.pdf}{[Cite]} We have $n=3$, $k=1$, and thus $2^{3-1}=4$ distinct cosets, each of cardinality $2$. Using the construction above, we may choose $100$ as our first non-zero leader, since it has weight $1$ and does not belong to $\C$. Its coset is
+    Consider the binary linear code $\C=\{000,111\}$, i.e. the length-$3$ repetition code. \href{https://www.cs.cmu.edu/~venkatg/teaching/codingtheory/notes/notes1.pdf}{\colorbox{yellow}{[cite]}} We have $n=3$, $k=1$, and thus $2^{3-1}=4$ distinct cosets, each of cardinality $2$. Using the construction above, we may choose $100$ as our first non-zero leader, since it has weight $1$ and does not belong to $\C$. Its coset is
     \[100+\C=\{100+000,100+111\}=\{100,011\}.\]
     All arithmetic is performed over $\Ftwo$. Repeating the same procedure with $010$ and $001$ gives the standard array below (the construction follows \href{https://cseweb.ucsd.edu/classes/fa21/ece259-a/Lectures/lecture06-handout.pdf}{[Cite]}):
     \[

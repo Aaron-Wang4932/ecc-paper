@@ -1,10 +1,13 @@
 % alphabet, word, code, codeword, 
-Before formalizing error-correcting codes, it's worth pondering why they're even needed in the first place.
+% Before formalizing error-correcting codes, why do it's worth pondering why they're even needed in the first place.
 \begin{prose}[Why Use a Codeset?]
-    Suppose that in the above example, the string ``\verb|hi pourya|'' was corrupted to ``\verb|hx polyra|''. In natural language, context and the known lexicon provides the necessary error correction. However, computers are not human. They lack contextual information and are unable to naturally infer the intended text. This problem is further exacerbated when machines must process data streams of millions of bits long. If every possible string of length $n$ were treated as a valid message, every flipped bit would transform one message into a different, unintended one, leaving the receiver with no way to detect that corruption occurred in the first place.
+    Consider the string ``\verb|hx polyra|''. In natural language, it is easy to correct this string to ``\verb|hi pourya|'' through context and grammar. Computers lack this, which is further exacerbated when processing millions of bits. If \uline{every} possible string of length $n$ were treated as a valid message, and a bit was unintentionally flipped, the receiver has no way to detect that corruption.
+    
+    % In natural language, context and the known lexicon provides the necessary error correction. However, computers are not human. They lack contextual information and are unable to naturally infer the intended text. This problem is further exacerbated when machines must process data streams of millions of bits long. If every possible string of length $n$ were treated as a valid message, every flipped bit would transform one message into a different, unintended one, leaving the receiver with no way to detect that corruption occurred in the first place.
 \end{prose}
 
-To eliminate this ambiguity, we restrict communication to a chosen subset of valid strings, called codes. The codeset is designed to repair corruption induced in transmission. To analyze them, we need to precisely define some terms.
+To eliminate this ambiguity, we restrict communication to a chosen subset of valid strings, called codes. The codeset is designed to repair corruption induced in transmission. 
+% To analyze them, we need to precisely define some terms.
 
 \begin{definition}[$q$-ary Alphabet and Words]\label{def:alphabet}
     A $q$-ary alphabet is a finite set $A_q$ consisting of $q$ distinct symbols (eg. $q=2$ is a binary alphabet; $q=26$ is isomorphic to the English alphabet). The space of all possible strings of length $n$ is $\Anq$, and a word of length $n$ is a vector $w\in$ $\Anq$.
@@ -17,9 +20,9 @@ To eliminate this ambiguity, we restrict communication to a chosen subset of val
 \begin{definition}[Linear code $(n,k,d)_q$]\label{def:linear-code}
     A type of code $\C$ that is defined over an alphabet that is also a finite field. This alphabet will be denoted as $\mathbb{F}_q$, where $q$ must be a prime power. That means $\C\subset\mathbb{F}_q^n$. The notation is the exact same as a generic code, except with prime power $q$ specified.
 \end{definition}
-\begin{remark}
-    A property of linear codes is that for any $\forall c_1,c_2 \in\C,\forall a_1,a_2\in\mathbb{F}_q$, $a_1c_2+a_2c_2\in\C$.
-\end{remark}
+% \begin{remark}
+%     A property of linear codes is that for any $\forall c_1,c_2 \in\C,\forall a_1,a_2\in\mathbb{F}_q$, $a_1c_2+a_2c_2\in\C$.
+% \end{remark}
 \href{https://www.cs.cmu.edu/~venkatg/teaching/codingtheory/notes/notes1.pdf}{\colorbox{yellow}{[cite linear codes from CMU]}}
 
 \begin{definition}[Hamming Distance]\label{def:hamming-dist}
