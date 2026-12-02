@@ -30,82 +30,82 @@ To eliminate this ambiguity, we restrict communication to a chosen subset of val
 \end{definition}
 
 
-\begin{prose}[Hamming Distance is a Metric]
-    \begin{lemma}[Hamming Distance is a Metric]\label{lem:hamming-metric}
-        The Hamming distance $\Delta$ defines a metric on $\Anq$. That is, for all
-        $x,y,z\in\Anq$, the following properties hold 
-        \href{https://webspace.maths.qmul.ac.uk/m.jerrum/MAS309/lectureNotes.pdf}
-        {\colorbox{yellow}{[cite]}}:
-        \begin{enumerate}
-            \item $\Delta(x,y)\geq 0$;
-            \item $\Delta(x,y)=0$ if and only if $x=y$;
-            \item $\Delta(x,y)=\Delta(y,x)$;
-            \item $\Delta(x,z)\leq \Delta(x,y)+\Delta(y,z)$.
-        \end{enumerate}
-    \end{lemma}
-    \begin{proof}
-        \mbox{}\\
-        By \textbf{Definition} \ref{def:hamming-dist}, $\Delta(x,y)$ counts the number of coordinates at which $x$ and $y$ differ.
+% \begin{prose}[Hamming Distance is a Metric]
+%     \begin{lemma}[Hamming Distance is a Metric]\label{lem:hamming-metric}
+%         The Hamming distance $\Delta$ defines a metric on $\Anq$. That is, for all
+%         $x,y,z\in\Anq$, the following properties hold 
+%         \href{https://webspace.maths.qmul.ac.uk/m.jerrum/MAS309/lectureNotes.pdf}
+%         {\colorbox{yellow}{[cite]}}:
+%         \begin{enumerate}
+%             \item $\Delta(x,y)\geq 0$;
+%             \item $\Delta(x,y)=0$ if and only if $x=y$;
+%             \item $\Delta(x,y)=\Delta(y,x)$;
+%             \item $\Delta(x,z)\leq \Delta(x,y)+\Delta(y,z)$.
+%         \end{enumerate}
+%     \end{lemma}
+%     \begin{proof}
+%         \mbox{}\\
+%         By \textbf{Definition} \ref{def:hamming-dist}, $\Delta(x,y)$ counts the number of coordinates at which $x$ and $y$ differ.
 
-        \begin{enumerate}
-            \item Since $\Delta(x,y)$ counts coordinates, it is always a
-            non-negative integer. Hence
-            \[
-                \Delta(x,y)\geq 0.
-            \]
+%         \begin{enumerate}
+%             \item Since $\Delta(x,y)$ counts coordinates, it is always a
+%             non-negative integer. Hence
+%             \[
+%                 \Delta(x,y)\geq 0.
+%             \]
 
-            \item If $x=y$, then $x$ and $y$ differ in no coordinates, so
-            $\Delta(x,y)=0$. Conversely, if $\Delta(x,y)=0$, then there is no
-            coordinate at which $x$ and $y$ differ. Therefore $x=y$.
+%             \item If $x=y$, then $x$ and $y$ differ in no coordinates, so
+%             $\Delta(x,y)=0$. Conversely, if $\Delta(x,y)=0$, then there is no
+%             coordinate at which $x$ and $y$ differ. Therefore $x=y$.
 
-            \item For every coordinate $i$, $x_i\neq y_i$ if and only if
-            $y_i\neq x_i$. Thus the number of coordinates at which $x$ and $y$
-            differ is unchanged when their order is reversed. Therefore
-            \[
-                \Delta(x,y)=\Delta(y,x).
-            \]
+%             \item For every coordinate $i$, $x_i\neq y_i$ if and only if
+%             $y_i\neq x_i$. Thus the number of coordinates at which $x$ and $y$
+%             differ is unchanged when their order is reversed. Therefore
+%             \[
+%                 \Delta(x,y)=\Delta(y,x).
+%             \]
 
-            \item Suppose that $x_i\neq z_i$ at
-            some coordinate $i$. Then it is impossible for both
-            $x_i=y_i$ and $y_i=z_i$ to hold. Hence at least one of the following must be true:
-            \[
-                x_i\neq y_i
-                \qquad\text{or}\qquad
-                y_i\neq z_i.
-            \]
+%             \item Suppose that $x_i\neq z_i$ at
+%             some coordinate $i$. Then it is impossible for both
+%             $x_i=y_i$ and $y_i=z_i$ to hold. Hence at least one of the following must be true:
+%             \[
+%                 x_i\neq y_i
+%                 \qquad\text{or}\qquad
+%                 y_i\neq z_i.
+%             \]
 
-            Therefore,
-            \[
-                \{i:x_i\neq z_i\}
-                \subseteq
-                \{i:x_i\neq y_i\}\cup\{i:y_i\neq z_i\}.
-            \]
-            Taking cardinalities,
-            \[
-            \left|\{i:x_i\neq z_i\}\right|
-            \leq
-            \left|\{i:x_i\neq y_i\}\cup\{i:y_i\neq z_i\}\right|.
-            \]
+%             Therefore,
+%             \[
+%                 \{i:x_i\neq z_i\}
+%                 \subseteq
+%                 \{i:x_i\neq y_i\}\cup\{i:y_i\neq z_i\}.
+%             \]
+%             Taking cardinalities,
+%             \[
+%             \left|\{i:x_i\neq z_i\}\right|
+%             \leq
+%             \left|\{i:x_i\neq y_i\}\cup\{i:y_i\neq z_i\}\right|.
+%             \]
             
-            Since the cardinality of a union is at most the sum of the cardinalities,
-            \[
-            \left|\{i:x_i\neq y_i\}\cup\{i:y_i\neq z_i\}\right|
-            \leq
-            \left|\{i:x_i\neq y_i\}\right|
-            +
-            \left|\{i:y_i\neq z_i\}\right|.
-            \]
-            \[ \implies 
-                \Delta(x,z)
-                \leq
-                \Delta(x,y)+\Delta(y,z).
-            \]
-        \end{enumerate}
+%             Since the cardinality of a union is at most the sum of the cardinalities,
+%             \[
+%             \left|\{i:x_i\neq y_i\}\cup\{i:y_i\neq z_i\}\right|
+%             \leq
+%             \left|\{i:x_i\neq y_i\}\right|
+%             +
+%             \left|\{i:y_i\neq z_i\}\right|.
+%             \]
+%             \[ \implies 
+%                 \Delta(x,z)
+%                 \leq
+%                 \Delta(x,y)+\Delta(y,z).
+%             \]
+%         \end{enumerate}
 
-        Thus $\Delta$ satisfies all of the metric axioms and is therefore a metric
-        on $\Anq$.
-    \end{proof}
-\end{prose}
+%         Thus $\Delta$ satisfies all of the metric axioms and is therefore a metric
+%         on $\Anq$.
+%     \end{proof}
+% \end{prose}
 
 \begin{definition}[Minimum Distance $d$ for code set $\C$]\label{def:min-dist}
     The smallest distance of any 2 code vectors $x,y \in \C$, where \href{https://www.math.toronto.edu/swastik/courses/rutgers/codes-S16/lec1.pdf}{\colorbox{yellow}{[cite]}}: \[d=\min_{x,y\in \C, x\neq y}\left\{\Delta(x,y)\right\}\] 
