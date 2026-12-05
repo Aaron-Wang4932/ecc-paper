@@ -1,11 +1,14 @@
+Rather than searching through every vector in a standard array, we can assign a label to each coset using the parity-check matrix. We adopt the row-vector convention for words, so for an $(n,k)_q$ linear code, its parity-check matrix $H$ is an $(n-k)\times n$ matrix of full row rank satisfying \href{https://www.cs.cmu.edu/~venkatg/teaching/codingtheory/notes/notes1.pdf}{\colorbox{yellow}{[cite1]}} \href{https://web.mit.edu/6.02/www/s2012/handouts/6.pdf}{\colorbox{yellow}{[cite2]}}
+\[\mathbf{c}\in\C\iff H\mathbf{c}^{T}=\mathbf{0}.\]
+
 \begin{definition}[Vector Syndrome]\label{def:vec-syndrome}
     For any vector $y\in\mathbb{F}_q^n$, the syndrome of $y$, $S(y)$, is:
     $$S(y)=Hy^T=yH^T$$
-    where $H$ is a check matrix for $\C$. It follows that when $y\in\C$ is a codeword, $S(y)=0$. \href{https://cseweb.ucsd.edu/classes/fa21/ece259-a/Lectures/lecture06-handout.pdf}{\colorbox{yellow}{[cite]}}
+    where $H$ is a check matrix for $\C$. In particular, $S(\mathbf{y})=\mathbf{0}$ if and only if $\mathbf{y}\in\C$. A non-zero syndrome therefore establishes that an error has occurred, but a zero syndrome does not necessarily establish that no errors have occurred: the original codeword may have been corrupted into another valid codeword. \href{https://cseweb.ucsd.edu/classes/fa21/ece259-a/Lectures/lecture06-handout.pdf}{\colorbox{yellow}{[cite]}}
 \end{definition}
 
 \begin{lemma}
-    $2$ vectors are in the same coset of $\C$ if and only if they have the same vector syndrome.
+    Two vectors $\mathbf{u},\mathbf{v}\in\Fq^n$ belong to the same coset of $\C$ if and only if $S(\mathbf{u})=S(\mathbf{v})$. \href{https://www.math.columbia.edu/~goldfeld/Syndrome%20Decoding.pdf}{\colorbox{yellow}{[cite]}}
 \end{lemma}
 \begin{quote}
     \begin{proof}
@@ -16,3 +19,14 @@
     \end{proof}
 \end{quote}
 % \textbf{side note: i could have done this through one iff, except i didn't have a lemma for S(u-v)=0 iff u-v is c. should i make a lemma for that as well?}
+
+\begin{definition}[Syndrome of a Coset]\label{def:t2-coset-syndrome}
+    The syndrome of $\mathbf{a}+\C$ is $S(\mathbf{a})$. By \textbf{Lemma} \ref{lem:t2-coset-syndrome}, it is independent of the choice of representative. \href{https://www.math.columbia.edu/~goldfeld/Syndrome%20Decoding.pdf}{\colorbox{yellow}{[cite]}}
+\end{definition}
+
+There are $q^{n-k}$ distinct cosets by \textbf{Lemma} \ref{lem:t2-coset-partition}, and there are $q^{n-k}$ possible syndromes. The preceding lemma therefore establishes a one-to-one correspondence between cosets and syndromes. \href{https://cseweb.ucsd.edu/classes/fa21/ece259-a/Lectures/lecture06-handout.pdf}{\colorbox{yellow}{[cite]}}
+
+If $\mathbf{y}=\mathbf{c}+\mathbf{e}$ for a transmitted codeword $\mathbf{c}$ and error vector $\mathbf{e}$, then \href{https://web.mit.edu/6.02/www/s2012/handouts/6.pdf}{\colorbox{yellow}{[cite]}}
+\[S(\mathbf{y})=H(\mathbf{c}+\mathbf{e})^{T}
+  =\underbrace{H\mathbf{c}^{T}}_{\mathbf{0}}+H\mathbf{e}^{T}=S(\mathbf{e}).\]
+The syndrome is determined by the error vector regardless of the codeword. This allows us to identify the coset of the error using only the received word, providing the basis of syndrome decoding.

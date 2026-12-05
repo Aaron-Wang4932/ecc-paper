@@ -1,95 +1,94 @@
-In the previous subsection, we established that a code $\C \subset \Anq$ can unambiguously correct up to $t = \tol$ errors. We extend this notion geometrically: we want to design an efficient $t$-error-correcting code by packing as many non-overlapping Hamming balls of radius $t$ (centered at each codeword) as possible into the finite ambient space $\Anq$.
+In the previous subsection, we established that a code $\C \subset \Anq$ can  correct up to $t = \tol$ errors. How exactly can we utilize Hamming balls to correct messages of up to $t$ errors? We want to design an efficient $t$-error-correcting code by packing as many non-overlapping Hamming balls of radius $t$ (centered at codewords) into $\Anq$.
 
-\begin{prose}[Bridging the Gap: From Algebraic to Geometric]
-    Consider the following visuals, where each sphere is a Hamming ball. We let $c_1, c_2\in\mathcal{C}$. Additionally let $y\in\Anq$ be our corrupted message, and $t$ be our tolerance threshold for error correcting: (\href{https://math.mit.edu/classes/18.095/2015IAP/lecture6/lect_notes.pdf}{\colorbox{yellow}{[cite]}})
-    \begin{center}
-        \begin{minipage}[b]{0.25\textwidth}
-            \centering
-            \begin{tikzpicture}[scale=0.80]
-                \def\rad{1.3}
-                \def\centerLabel{$c_1$}
-                \def\recvLabel{$y$}
-                \def\radLabel{$t$}
-                \filldraw[fill=blue!20, fill opacity=0.45, draw=black, thick] (0,0) circle (\rad);
-                \fill (0,0) circle (1.8pt) node[below=2pt] {\centerLabel};
-                \fill (0.85, 0.2) circle (1.8pt) node[below=2pt] {\recvLabel};
-                \draw[thick] (0, \rad+0.25) -- (0, \rad+0.38) -- (\rad, \rad+0.38) -- (\rad, \rad+0.25);
-                \node[above=2pt] at (\rad/2, \rad+0.38) {\radLabel};
-            \end{tikzpicture}
-            \captionof{figure}{Single sphere}
-            \label{fig:ball}
-        \end{minipage}\hfill
-        \begin{minipage}[b]{0.33\textwidth}
-            \centering
-            \begin{tikzpicture}[scale=0.80]
-                \def\rad{1.3}
-                \def\sep{1.5}
-                \def\leftLabel{$c_1$}
-                \def\rightLabel{$c_2$}
-                \def\recvLabel{$y$}
-                \filldraw[fill=blue!25, fill opacity=0.35, draw=black, thick] (0,0) circle (\rad);
-                \filldraw[fill=red!25, fill opacity=0.35, draw=black, thick] (\sep,0) circle (\rad);
-                \fill (0,0) circle (1.8pt) node[below=2pt] {\leftLabel};
-                \fill (\sep,0) circle (1.8pt) node[below=2pt] {\rightLabel};
-                \fill (\sep/2, 0.25) circle (1.8pt) node[below=2pt] {\recvLabel};
-            \end{tikzpicture}
-            \captionof{figure}{Intersecting spheres}
-            \label{fig:overlap}
-        \end{minipage}\hfill
-        \begin{minipage}[b]{0.39\textwidth}
-            \centering
-            \begin{tikzpicture}[scale=0.80]
-                \def\rad{1.3}
-                \def\sep{2.75}
-                \def\leftLabel{$c_1$}
-                \def\rightLabel{$c_2$}
-                \def\distLabel{$2t<d$}
-                \filldraw[fill=blue!25, fill opacity=0.35, draw=black, thick] (0,0) circle (\rad);
-                \filldraw[fill=teal!25, fill opacity=0.35, draw=black, thick] (\sep,0) circle (\rad);
-                \fill (0,0) circle (1.8pt) node[below=2pt] {\leftLabel};
-                \fill (\sep,0) circle (1.8pt) node[below=2pt] {\rightLabel};
-                \draw[thick] (0, \rad+0.25) -- (0, \rad+0.38) -- (\sep, \rad+0.38) -- (\sep, \rad+0.25);
-                \node[above=2pt] at (\sep/2, \rad+0.38) {\distLabel};
-            \end{tikzpicture}
-            \captionof{figure}{Disjoint spheres}
-            \label{fig:disjoint}
-        \end{minipage}
-    \end{center}
-\begin{itemize}
-        \item \textbf{Single Sphere (\textbf{Figure \ref{fig:ball}}):} Here, $\Delta(c_1, y) \leq t$. We can certainly correct $y$ since it is within our threshold $t$. It is safely decoded to $c_1$.
-        \item \textbf{Intersecting Spheres (\textbf{Figure \ref{fig:overlap}}):} What about when the spheres intersect? We have no way of knowing whether $y$ maps to $c_1$ or $c_2$, since both $\Delta(c_1, y) \leq t$ and $\Delta(c_2, y) \leq t$ are satisfied. This makes unambiguous recovery impossible.
-        \item \textbf{Disjoint Spheres (\textbf{Figure \ref{fig:disjoint}}):} To solve the issue in \textbf{Figure \ref{fig:overlap}}, we can determine the distance between $c_1$ and $c_2$ and shrink our radius $t$ such that $2t<d$ (equivalently, $2t + 1 \leq d$ since Hamming distance is integer-valued). This guarantees that $y$ will fall into one ball or another, or neither.
-    \end{itemize}
-    With this idea in mind, how many spheres can we fit in our space to correct as many corrupted words as possible?
-\end{prose}
-Before we can tackle the Sphere-Packing Bound, we must first analyze the Hamming ball. Because the total ambient space $\Anq$ contains exactly $q^n$ words, each disjoint Hamming ball of radius $t$ claims a fixed fraction of that space. To determine the maximum number of balls (and therefore the maximum number of codewords $M = |\C|$) that can fit inside $\Anq$ without overlapping, we first count the exact number of words contained within a single Hamming ball.
-\newpage
+% \begin{prose}[Bridging the Gap: From Algebraic to Geometric]
+%     Consider the following visuals, where each sphere is a Hamming ball. Let $c_1, c_2\in\mathcal{C}$. Additionally let $y\in\Anq$ be our corrupted message, and $t$ be our threshold for error correcting: (\href{https://math.mit.edu/classes/18.095/2015IAP/lecture6/lect_notes.pdf}{\colorbox{yellow}{[cite]}})
+%     \begin{center}
+%         \begin{minipage}[b]{0.25\textwidth}
+%             \centering
+%             \begin{tikzpicture}[scale=0.80]
+%                 \def\rad{1.3}
+%                 \def\centerLabel{$c_1$}
+%                 \def\recvLabel{$y$}
+%                 \def\radLabel{$t$}
+%                 \filldraw[fill=blue!20, fill opacity=0.45, draw=black, thick] (0,0) circle (\rad);
+%                 \fill (0,0) circle (1.8pt) node[below=2pt] {\centerLabel};
+%                 \fill (0.85, 0.2) circle (1.8pt) node[below=2pt] {\recvLabel};
+%                 \draw[thick] (0, \rad+0.25) -- (0, \rad+0.38) -- (\rad, \rad+0.38) -- (\rad, \rad+0.25);
+%                 \node[above=2pt] at (\rad/2, \rad+0.38) {\radLabel};
+%             \end{tikzpicture}
+%             \captionof{figure}{Single sphere}
+%             \label{fig:ball}
+%         \end{minipage}\hfill
+%         \begin{minipage}[b]{0.33\textwidth}
+%             \centering
+%             \begin{tikzpicture}[scale=0.80]
+%                 \def\rad{1.3}
+%                 \def\sep{1.5}
+%                 \def\leftLabel{$c_1$}
+%                 \def\rightLabel{$c_2$}
+%                 \def\recvLabel{$y$}
+%                 \filldraw[fill=blue!25, fill opacity=0.35, draw=black, thick] (0,0) circle (\rad);
+%                 \filldraw[fill=red!25, fill opacity=0.35, draw=black, thick] (\sep,0) circle (\rad);
+%                 \fill (0,0) circle (1.8pt) node[below=2pt] {\leftLabel};
+%                 \fill (\sep,0) circle (1.8pt) node[below=2pt] {\rightLabel};
+%                 \fill (\sep/2, 0.25) circle (1.8pt) node[below=2pt] {\recvLabel};
+%             \end{tikzpicture}
+%             \captionof{figure}{Intersecting spheres}
+%             \label{fig:overlap}
+%         \end{minipage}\hfill
+%         \begin{minipage}[b]{0.39\textwidth}
+%             \centering
+%             \begin{tikzpicture}[scale=0.80]
+%                 \def\rad{1.3}
+%                 \def\sep{2.75}
+%                 \def\leftLabel{$c_1$}
+%                 \def\rightLabel{$c_2$}
+%                 \def\distLabel{$2t<d$}
+%                 \filldraw[fill=blue!25, fill opacity=0.35, draw=black, thick] (0,0) circle (\rad);
+%                 \filldraw[fill=teal!25, fill opacity=0.35, draw=black, thick] (\sep,0) circle (\rad);
+%                 \fill (0,0) circle (1.8pt) node[below=2pt] {\leftLabel};
+%                 \fill (\sep,0) circle (1.8pt) node[below=2pt] {\rightLabel};
+%                 \draw[thick] (0, \rad+0.25) -- (0, \rad+0.38) -- (\sep, \rad+0.38) -- (\sep, \rad+0.25);
+%                 \node[above=2pt] at (\sep/2, \rad+0.38) {\distLabel};
+%             \end{tikzpicture}
+%             \captionof{figure}{Disjoint spheres}
+%             \label{fig:disjoint}
+%         \end{minipage}
+%     \end{center}
+% \begin{itemize}
+%         \item \textbf{\textbf{Figure \ref{fig:ball}}:} Here, $\Delta(c_1, y) \leq t$. We can correct $y$ to $c_1$ since it is within our threshold $t$.
+%         \item \textbf{\textbf{Figure \ref{fig:overlap}}:} When spheres intersect, we have no way of knowing whether $y$ maps to $c_1$ or $c_2$, since both $\Delta(c_1, y) \leq t$ and $\Delta(c_2, y) \leq t$ are satisfied. $y$ cannot be recovered.
+%         \item \textbf{\textbf{Figure \ref{fig:disjoint}}:} To solve the issue in \textbf{Figure \ref{fig:overlap}}, we can determine the distance between $c_1$ and $c_2$ and shrink our radius $t$ such that $2t<d$ (equivalently, $2t + 1 \leq d$ since Hamming distance is integer-valued). This guarantees that $y$ will fall into one ball or neither.
+%     \end{itemize}
+%     With this idea in mind, how many non-overlapping spheres can we pack in our space $\Anq$ to correct as many corrupted words as possible?
+% \end{prose}
+Before tackling the Sphere-Packing Bound, we'll need a little proof on the volume of Hamming balls.
+% Before we can tackle the Sphere-Packing Bound, we must first analyze the Hamming ball. Because the total ambient space $\Anq$ contains exactly $q^n$ words, each disjoint Hamming ball of radius $t$ claims a fixed fraction of that space. To determine the maximum number of balls (and therefore the maximum number of codewords $M = |\C|$) that can fit inside $\Anq$ without overlapping, we first count the exact number of words contained within a single Hamming ball.
 \begin{lemma}[Volume of a Hamming Ball]\label{lem:ballz}
-    Let $c \in \Anq$ be any word of length $n$ over a $q$-ary alphabet, and let $0 \leq r \leq n$ be an integer. The number of words in the Hamming ball $B_n(c, r)$ of radius $r$ centered at $c$ is
+    Let $c \in \Anq$ be any word of length $n$, and let $0 \leq r \leq n$ be an integer. The number of words in the Hamming ball $B_n(c, r)$ of radius $r$ centered at $c$ is
     \[|B_n(c, r)| = \sum_{i=0}^{r} \binom{n}{i}(q-1)^i.\]
 \end{lemma}
 \begin{proof}\mbox{}\\
-    We prove this combinatorially. Let $c\in\Anq$ and $r$ such that $0\le r\le n$. Any word $y \in \Anq$ is in $B_n(c, r)$ if and only if $\Delta(c, y) = i$ for some integer $0 \leq i \leq r$. Fix the distance $i$. To construct such a word $y$ from $c$, we need to make the following two choices:
+    Let $c\in\Anq$ and $r$ such that $0\le r\le n$. Any word $y \in \Anq$ is in $B_n(c, r)$ iff $\Delta(c, y) = i$ for some integer $0 \leq i \leq r$. Fix the distance $i$. To construct $y$ from $c$, we need to make the following choices:
     \begin{enumerate}
-        \item Choose which $i$ of the $n$ coordinates will differ from $c$. There are $\binom{n}{i}$ ways to select these positions.
+        \item Choose which $i$ of the $n$ coordinates will differ from $c$. There are $\binom{n}{i}$ ways of selecting.
         \item At each of those $i$ chosen positions, replace the symbol of $c$ with any of the remaining $q - 1$ symbols in $A_q$; by the product rule, there are $(q - 1)^i$ ways to assign these altered symbols.
     \end{enumerate}
     Hence there are $\binom{n}{i}(q-1)^i$ words at exact Hamming distance $i$ from $c$. Summing over all $i \in \{0, 1, \dots, r\}$ yields $|B_n(c, r)| = \sum_{i=0}^{r} \binom{n}{i}(q-1)^i$.
 \end{proof}
-We may now prove the Sphere-Packing Bound:
+We may now prove the Sphere-Packing Bound.
 \begin{theorem}[Sphere-Packing Bound]\label{thm:sphere-packing-bound}
     Let $\C \subset \Anq$ be a $q$-ary $(n, M, d)$-code, and let $t = \tol$. Then the size of code $\C$ is bounded above by
     $$M = |\C| \leq \frac{q^n}{\sum\limits_{i=0}^{t} \binom{n}{i}(q-1)^i}$$
 \end{theorem}
-Hamming bound allows up to capture the maximum efficiency of an error-correcting code. The derivation is described below.
 \begin{proof}
     \mbox{}\\
-    \href{https://www.math.toronto.edu/swastik/courses/rutgers/codes-S16/lec1.pdf}{\colorbox{yellow}{[cite]}}\\
+    \href{https://www.math.toronto.edu/swastik/courses/rutgers/codes-S16/lec1.pdf}{\colorbox{yellow}{[cite]}}
     Let $r=t=\tol$. By \textbf{Theorem} \ref{thm:error-thresholds} Part $2$, as well as our visuals from \textbf{Bridging the Gap: From Algebraic to Geometric}, the following must hold: 
     \begin{equation}
         | \bigcup\limits_{c\in\C}B_n(c,r) |=\sum\limits_{c\in\C}|B_n(c,r)|=|\C||B_n(c,r)|, \text{ for some arbitrary $c\in\C$} \label{eq:ball-union}
     \end{equation}
-    Since we have defined $\bigcup\limits_{c\in\C}B_n(c,r)\subseteq \Anq$, and $|\Anq|=q^n$ (as $\Anq$ is a field), it is true that:
+    Since we have defined $\bigcup\limits_{c\in\C}B_n(c,r)\subseteq \Anq$, and $|\Anq|=q^n$, it is true that:
     \begin{equation}
         | \bigcup\limits_{c\in\C}B_n(c,r) |\leq q^n \label{eq:ball-ineq}
     \end{equation}
@@ -101,8 +100,7 @@ Hamming bound allows up to capture the maximum efficiency of an error-correcting
         \implies |C| &\leq \frac{q^n}{\sum\limits_{i=0}^t\binom{n}{i}(q-1)^i}
     \end{align*}
 \end{proof}
-
-
+Hamming bound allows up to capture the maximum efficiency of an error-correcting code.
 \begin{remark}\label{rem:sphr-pack-perfection}
     A code is defined as \boxed{\text{perfect}} when the sphere-packing bound becomes an equality. This means that we can guarantee the correction of any word given that it is within the bounds of the threshold $t=\tol$. An example of this is the Hamming code, which can always be corrected up to $1$ error bit. (\href{https://feog.github.io/11-coding.pdf}{\colorbox{yellow}{[cite]}})
 \end{remark}

@@ -1,7 +1,9 @@
-Mankind, especially in the digital age, often finds the need to exchange data with one other. One might make a phone call with a relative, burn media to a DVD, or even send a humorous cat meme to a group chat. In an ideal world, the data is always received uncorrupted. However, this is seldom the case in the real world. The DVD could be scratched, damaging the underlying bits. You could pass through a tunnel, thereby interrupting the signals composing your phone call. A dropped internet connection could corrupt the precious cat meme your friends desperately wanted to see. How do we combat this?
+As technology advances, so does our need to exchange data, like storing media into a DVD, or sending a humorous cat meme to a group chat. In the real world, data is seldom uncorrupted. The DVD could be scratched, damaging its bits. You could pass through a tunnel that interrupts the signals of audio or text transmission, corrupting your messages. How do we combat this?
+
+% Mankind, especially in the digital age, often finds the need to exchange data with one other. One might make a phone call with a relative, burn media to a DVD, or even send a humorous cat meme to a group chat. In an ideal world, the data is always received uncorrupted. However, this is seldom the case in the real world. The DVD could be scratched, damaging the underlying bits. You could pass through a tunnel, thereby interrupting the signals composing your phone call. A dropped internet connection could corrupt the precious cat meme your friends desperately wanted to see. How do we combat this?
 
 \begin{prose}[Naive Error Correction]\label{prs:naive-error-correction}
-    The most obvious method of error correction is to send three redundant copies. The receiver reads these simultaneously bit by bit, and takes the majority vote if there are any discrepancies. Say they receive 
+    One method of error correction is to send three redundant copies. The receiver reads these simultaneously bit by bit, and takes a majority vote if there are discrepancies. Say they receive 
     \vspace{-20pt}
     \begin{center}
         \[
@@ -21,9 +23,10 @@ Mankind, especially in the digital age, often finds the need to exchange data wi
                   01110010,01111001,01100001}
   = \text{``}\verb|hi pourya|\text{''}.
 \]
-The largest issue with this method is its \uline{efficiency} in data transmission — $\sim66\%$ of the message is dedicated to essentially the same data. Its \uline{robustness} in error correction and detection also leaves much to be desired: if two or more bits are flipped in a column, this method will not be able to correct it.
+The biggest issue with this method is its \uline{efficiency} in data transmission — $\sim66\%$ of the message is dedicated to the same data. Its \uline{robustness} in error correction and detection also leaves much to be desired: if two or more bits are flipped in a column, this method cannot correct it.
 \end{prose}
-Hence it is important to come up with error correcting codes which gives the largest ratio of data to error correction bits. Additionally, we wish to maximize its robustness, which is the amount of errors a code can detect and correct.
+Hence it is important to come up with error correcting codes which gives the largest ratio of data to error correction bits, and maximum robustness.
+% Additionally, we wish to maximize its robustness, which is the amount of errors a code can detect and correct.
 \begin{remark}\label{rem:intro-motiv-1}
-  Error correction ``repairs'' a message by transforming it to its ``nearest'' counterpart (these terms will be discussed in later pages). It does \textbf{\uline{not}} guarantee the restoration of the original intended message, as with sufficiently many well-placed bit flips, a message may be corrupted in such a way that it forms another valid message. 
+  Error correction ``repairs'' a message by transforming it to its ``nearest'' counterpart. It does \textbf{\uline{not}} guarantee the restoration of the original intended message, as a message may be corrupted in such a way that it forms another valid message. 
 \end{remark}
