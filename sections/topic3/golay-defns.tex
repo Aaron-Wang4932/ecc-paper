@@ -1,0 +1,30 @@
+\begin{definition}[Perfect Code]
+    Given a $(n, K, d)_q$ code, it is perfect if and only if the Hamming bound reaches an equality, which we have defined in Topic 1.
+\end{definition}
+\begin{remark}
+    A perfect binary code is a type of perfect code over the field of binary digits, $\mathbb{F}_2$. Hence, our Hamming bound equality simplifies to
+    $$|\C|=\frac{2^n}{K}$$
+    \textbf{pls verify this yourself}
+\end{remark}
+\begin{example}[Example of Perfect Codes]
+    Repetition codes, Hamming codes, and binary and ternary Golay codes. An example of a perfect binary code linear code is the [23,12,7] code. We will prove this later.
+\end{example}
+
+\begin{definition}[Golay Code]
+    A Golay Code is a linear error-correcting code. They are split into standard binary ($G_{23}$), extended binary ($G_{24}$), standard ternary ($G_{11}$), and extended ternary ($G_{12}$).
+\end{definition}
+All Golay codes can be constructed geometrically, then represented through a generator of the form $[I\vert A]$. The most popular geometric construction is the extended binary Golay code, which we will explore next.
+% \begin{prose}[Geometric Construction of the Extended Binary Golay Code]
+%     Consider a great dodecahedron and an isocahedron. Both have 12 vertices and 30 edges, but a great dodecahedron simply has concave faces and intersecting 1-dimensional pentagons.
+% \end{prose}
+\begin{prose}
+    \begin{proposition}[Properties of Golay Codes]
+        Below is an non-exhaustive list of the properties that certain Golay Codes hold.
+        \begin{enumerate}
+            \item Standard binary and ternary Golay codes are perfect.
+            \item All Golay codes are linear.
+            \item All Hamming weights of the extended binary Golay code are multiples of 4 (in other words, doubly-even).
+            \item The extended binary Golay code is a self-dual code.
+        \end{enumerate}
+    \end{proposition} 
+\end{prose}

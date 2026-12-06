@@ -3,7 +3,7 @@ Rather than searching through every vector in a standard array, we can assign a 
 
 \begin{definition}[Vector Syndrome]\label{def:vec-syndrome}
     For any vector $y\in\mathbb{F}_q^n$, the syndrome of $y$, $S(y)$, is:
-    $$S(y)=Hy^T=yH^T$$
+    $$S(y)=Hy^T \text{ or equivalently, } S(y)=yH^T$$
     where $H$ is a check matrix for $\C$. In particular, $S(\mathbf{y})=\mathbf{0}$ if and only if $\mathbf{y}\in\C$. A non-zero syndrome therefore establishes that an error has occurred, but a zero syndrome does not necessarily establish that no errors have occurred: the original codeword may have been corrupted into another valid codeword. \href{https://cseweb.ucsd.edu/classes/fa21/ece259-a/Lectures/lecture06-handout.pdf}{\colorbox{yellow}{[cite]}}
 \end{definition}
 
