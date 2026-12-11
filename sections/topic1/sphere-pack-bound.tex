@@ -102,5 +102,8 @@ We may now prove the Sphere-Packing Bound.
 \end{proof}
 Hamming bound allows up to capture the maximum efficiency of an error-correcting code.
 \begin{remark}\label{rem:sphr-pack-perfection}
-    A code is defined as \boxed{\text{perfect}} when the sphere-packing bound becomes an equality. This means that we can guarantee the correction of any word given that it is within the bounds of the threshold $t=\tol$. An example of this is the Hamming code, which can always be corrected up to $1$ error bit. (\href{https://feog.github.io/11-coding.pdf}{\colorbox{yellow}{[cite]}})
+    A code is defined as \boxed{\text{perfect}} when the sphere-packing bound becomes an equality. This means that we can guarantee that any word (or sequence of digits) is associated with some codeword. This does not mean, however, that every string can be corrected. A Hamming code is an example of a perfect code.
 \end{remark}
+% \begin{example}[Hamming codes are perfect]
+%     Consider the $[3, 1]$ Hamming code. There are only 2 codewords within the set $\C$: $\{000, 111\}$
+% \end{example}

@@ -1,7 +1,7 @@
 % By organizing the entire ambient space $\Fq^n$ into translations of $\C$, it will later allow us to characterize the possible errors in a received word.
-
+Through cosets and coset leaders, we can decode corrupted strings using linear error-correcting codes.
 \begin{definition}[Coset]\label{def:coset}
-    Let $\C$ be an $(n,k)_q$ linear code and $\mathbf{a}\in\Fq^n$. The coset of $\mathbf{a}$ with respect to $\C$ is defined as \href{https://cseweb.ucsd.edu/classes/fa21/ece259-a/Lectures/lecture06-handout.pdf}{\colorbox{yellow}{[cite]}}
+    Let $\C$ be an $(n,k)_q$ linear code and $\mathbf{a}\in\Fq^n$. The coset of $\mathbf{a}$ with respect to $\C$ is \href{https://cseweb.ucsd.edu/classes/fa21/ece259-a/Lectures/lecture06-handout.pdf}{\colorbox{yellow}{[cite]}}
     \[\mathbf{a}+\C=\{\mathbf{a}+\mathbf{c}:\mathbf{c}\in\C\}.\]
 \end{definition}
 
@@ -49,7 +49,7 @@ We can iteratively construct all distinct cosets and their leaders. \href{https:
     \item If there remain vectors of $\Fq^n$ not contained in any constructed coset, choose the vector, $\mathbf{a}_i$, of minimum Hamming weight.
     \item Add $\mathbf{a}_i$ to every codeword to form $\mathbf{a}_i+\C$; repeat Step 2 until all vectors are accounted for.
 \end{enumerate}
-By \textbf{Lemma} \ref{lem:t2-coset-partition}, every new coset is disjoint from those already constructed. Thus, all vectors in the new coset were available at the selection step, making $\mathbf{a}_i$ a coset leader. The procedure terminates after exactly $q^{n-k}$ cosets.
+By \textbf{Lemma} \ref{lem:t2-coset-partition}, every new coset is disjoint from those constructed. Thus, all vectors in the new coset were available at the selection step, making $\mathbf{a}_i$ a coset leader. The procedure terminates after $q^{n-k}$ cosets.
 
 \begin{definition}[Standard Array]\label{def:standard-array}
     The standard array of a linear code $\C$ arranges the vectors of $\Fq^n$ into $q^{n-k}$ rows and $q^k$ columns. Its first row lists the codewords, beginning with $\mathbf{0}$; each subsequent row is obtained by adding a distinct non-zero coset leader to this first row. \href{https://cseweb.ucsd.edu/classes/fa21/ece259-a/Lectures/lecture06-handout.pdf}{\colorbox{yellow}{[cite]}}
