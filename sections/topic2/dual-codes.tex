@@ -1,4 +1,4 @@
-We conclude our discussion of linear codes by considering the relationship between a codeset and the vectors that are orthogonal to it. This is especially useful when studying codes for which the generator and parity-check matrices are interchangeable. \href{https://www.cs.cmu.edu/~venkatg/teaching/codingtheory/notes/notes1.pdf}{\colorbox{yellow}{[cite]}}
+We conclude this section by considering the relationship between a code and the vectors orthogonal to it. This is useful when studying codes for which the generator and parity-check matrices are interchangeable.
 
 % \begin{definition}[Dot Product and Orthogonality]\label{def:t2-dot-product}
 %     For vectors $\mathbf{u}=(u_1,\ldots,u_n)$ and $\mathbf{v}=(v_1,\ldots,v_n)$ in $\Fq^n$, define \href{https://www.cs.cmu.edu/~venkatg/teaching/codingtheory/notes/notes1.pdf}{[Cite]}
@@ -21,13 +21,15 @@ We conclude our discussion of linear codes by considering the relationship betwe
     Since $\rank(G)=k$, by rank-nullity we have $\dim(\C^\perp)=n-k$, and $G$ is a parity-check matrix for $\C^\perp$.
 
     Each row of $H$ is orthogonal to every codeword in $\C$ (by the defining property of a parity-check matrix). Since $H$ has $n-k$ linearly independent rows, those rows form a basis for $\C^\perp$. It follows that $H$ is a generator matrix for $\C^\perp$. Finally, applying the description of the dual again,
-    \[(\C^\perp)^\perp=\{\mathbf{v}\in\Fq^n:H\mathbf{v}^{\mathsf{T}}=\mathbf{0}\}=\C.\]
+    \[(\C^\perp)^\perp=\{\mathbf{v}\in\Fq^n:H\mathbf{v}^{\mathsf{T}}=\mathbf{0}\}=\C.
+    \vspace{-10pt}\]
+    \vspace{-10pt}
 \end{proof}
 
 \begin{definition}[Self-Dual Code]\label{def:t2-self-dual}
-    A linear code $\C$ is self-dual if $\C=\C^\perp$. \href{https://www.cs.cmu.edu/~venkatg/teaching/codingtheory/notes/notes1.pdf}{\colorbox{yellow}{[cite2]}}
+    A linear code $\C$ is self-dual if $\C=\C^\perp$.
 \end{definition}
 
-By \textbf{Proposition} \ref{prop:t2-dual-matrices}, a self-dual code satisfies $k=n-k$, or $n=2k$. Note that orthogonality over a finite field does not behave quite like orthogonality over $\R$: a non-zero vector may be orthogonal to itself (e.g. $(1,1)\cdot(1,1)=0$ over $\Ftwo$). Thus it is possible for a linear code to be its own dual. \href{https://www.cs.cmu.edu/~venkatg/teaching/codingtheory/notes/notes1.pdf}{\colorbox{yellow}{[cite2]}}
+By \textbf{Proposition} \ref{prop:t2-dual-matrices}, a self-dual code satisfies $k=n-k$, or $n=2k$. It is possible for a linear code to be its own dual as non-zero vectors can be orthogonal to itself, (e.g. $(1,1)\cdot(1,1)=0$ over $\Ftwo$) \href{https://www.cs.cmu.edu/~venkatg/teaching/codingtheory/notes/notes1.pdf}{\colorbox{yellow}{[cite2]}}.
 
 Having seen a family of perfect codes and introduced self-duality, we are now equipped to study the binary Golay codes in the next section, for which these two notions are particularly relevant. 

@@ -1,6 +1,5 @@
 \begin{prose}[Bounding the Size of a Code]
-Given a fixed block of code with length $n$ and minimum distance $d$, increasing the number of codewords allows for more distinct messages to be represented, meanwhile the mandate for a large
-minimum distance forces those codewords to remain sufficiently separated. The Singleton bound gives a simple upper bound on the number of codewords that can satisfy both requirements of set length and minimum distance.
+Given a fixed code block with length $n$ and minimum distance $d$, increasing the number of codewords allows for the representation of more distinct messages meanwhile the mandate for a large minimum distance forces those codewords to remain sufficiently separated. The Singleton bound gives an upper bound on the number of codewords that can satisfy both requirements of set length and distance $d$.
 \end{prose}
 
 \begin{theorem}[Singleton Bound]\label{thm:singleton}
@@ -13,7 +12,6 @@ Let $\C\subset\Anq$ be a $q$-ary $(n,M,d)$ code. Then
 \end{theorem}
 
 \begin{proof}
-    \mbox{}\\
     Suppose on the contrary that $M>q^{\,n-d+1}$.
 
     Consider only the first $n-d+1$ coordinates of every codeword in $\C$.

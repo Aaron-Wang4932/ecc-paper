@@ -14,16 +14,10 @@ To eliminate this ambiguity, we restrict communication to a chosen subset of val
 \end{definition}
 
 \begin{definition}[$(n, M, d)$ code $\mathcal{C}$ over $A_q$]\label{def:code}
-    Define $\mathcal{C}\subset \Anq$, as the restricted subset of valid messages of length $n$ over alphabet $A_q$. The notation is \[(n, M, d) \equiv (\textit{length per word}, \:\: \textit{size of $\mathcal{C}$}, \:\: \textit{min.\:distance of $\mathcal{C}$}).\] An element of $\mathcal{C}$ is called a codeword or code vector.
+    Define $\mathcal{C}\subset \Anq$, as the restricted subset of valid messages of length $n$ over alphabet $A_q$. $n$ is the length per word, $M$ is the size of $\C$, and $d$ is the minimum distance of $\C$.
+    % The notation is \[(n, M, d) \equiv (\textit{length per word}, \:\: \textit{size of $\mathcal{C}$}, \:\: \textit{min.\:distance of $\mathcal{C}$}).\] 
+    An element of $\mathcal{C}$ is called a codeword or code vector.
 \end{definition}
-
-\begin{definition}[Linear code $(n,k,d)_q$]\label{def:linear-code}
-    A type of code $\C$  defined over an alphabet that is also a finite field. This alphabet will be denoted as $\mathbb{F}_q$, where $q$ must be a prime power. That means $\C\subset\mathbb{F}_q^n$. The notation is the exact same as a generic code, except with prime power $q$ specified.
-\end{definition}
-% \begin{remark}
-%     A property of linear codes is that for any $\forall c_1,c_2 \in\C,\forall a_1,a_2\in\mathbb{F}_q$, $a_1c_2+a_2c_2\in\C$.
-% \end{remark}
-\href{https://www.cs.cmu.edu/~venkatg/teaching/codingtheory/notes/notes1.pdf}{\colorbox{yellow}{[cite linear codes from CMU]}}
 
 \begin{definition}[Hamming Distance]\label{def:hamming-dist}
     Given two code vectors $x,y\in \Anq$, the Hamming distance $\Delta(x,y)$ is the number of entries that differ between them. The Hamming Distance is a metric. (\href{https://www.math.toronto.edu/swastik/courses/rutgers/codes-S16/lec1.pdf}{\colorbox{yellow}{[cite]}})
@@ -107,8 +101,8 @@ To eliminate this ambiguity, we restrict communication to a chosen subset of val
 %     \end{proof}
 % \end{prose}
 
-\begin{definition}[Minimum Distance $d$ for code set $\C$]\label{def:min-dist}
-    The smallest distance of any 2 code vectors $x,y \in \C$, where \href{https://www.math.toronto.edu/swastik/courses/rutgers/codes-S16/lec1.pdf}{\colorbox{yellow}{[cite]}}: \[d=\min_{x,y\in \C, x\neq y}\left\{\Delta(x,y)\right\}\] 
+\begin{definition}[Minimum Distance $d$ for $\C$]\label{def:min-dist}
+    The smallest distance of any 2 vectors $x,y \in \C$, where \href{https://www.math.toronto.edu/swastik/courses/rutgers/codes-S16/lec1.pdf}{\colorbox{yellow}{[cite]}}: \[d=\min_{x,y\in \C, x\neq y}\left\{\Delta(x,y)\right\}\] 
 \end{definition}
 
 \begin{definition}[Hamming Weight]\label{def:hamming-weight}
@@ -118,6 +112,6 @@ To eliminate this ambiguity, we restrict communication to a chosen subset of val
 \begin{definition}[Hamming Ball]\label{def:hamming-ball}
     Let $\C$ be an arbitrary code set. A Hamming ball is a set of vectors $y\in \Anq$ centered around a codeword $c\in\C$ where $\Delta(y,c)\leq r$. In other words: \href{https://www.math.toronto.edu/swastik/courses/rutgers/codes-S16/lec1.pdf}{\colorbox{yellow}{[cite]}} $$B_n(c,r)=\left\{y\in \Anq: \Delta(y,c)\leq r\right\}.$$
 \end{definition}
-\begin{remark}
-    In practice, the code set $\C\subset\{0,1\}^n$, as machines process in binary. 
-\end{remark}
+% \begin{remark}
+%     In practice, the code set $\C\subset\{0,1\}^n$, as machines process in binary. 
+% \end{remark}

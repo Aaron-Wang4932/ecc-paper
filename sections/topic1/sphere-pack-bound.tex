@@ -1,4 +1,4 @@
-In the previous subsection, we established that a code $\C \subset \Anq$ can  correct up to $t = \tol$ errors. How exactly can we utilize Hamming balls to correct messages of up to $t$ errors? We want to design an efficient $t$-error-correcting code by packing as many non-overlapping Hamming balls of radius $t$ (centered at codewords) into $\Anq$.
+In the previous subsection, we established that a code $\C$ can  correct up to $t = \tol$ errors. How can we utilize Hamming balls to correct messages of up to $t$ errors? We want to design an efficient error-correcting code by packing as many disjoint Hamming balls of radius $t$ (centered at codewords) into $\Anq$.
 
 % \begin{prose}[Bridging the Gap: From Algebraic to Geometric]
 %     Consider the following visuals, where each sphere is a Hamming ball. Let $c_1, c_2\in\mathcal{C}$. Additionally let $y\in\Anq$ be our corrupted message, and $t$ be our threshold for error correcting: (\href{https://math.mit.edu/classes/18.095/2015IAP/lecture6/lect_notes.pdf}{\colorbox{yellow}{[cite]}})
@@ -82,9 +82,8 @@ We may now prove the Sphere-Packing Bound.
     $$M = |\C| \leq \frac{q^n}{\sum\limits_{i=0}^{t} \binom{n}{i}(q-1)^i}$$
 \end{theorem}
 \begin{proof}
-    \mbox{}\\
     \href{https://www.math.toronto.edu/swastik/courses/rutgers/codes-S16/lec1.pdf}{\colorbox{yellow}{[cite]}}
-    Let $r=t=\tol$. By \textbf{Theorem} \ref{thm:error-thresholds} Part $2$, as well as our visuals from \textbf{Bridging the Gap: From Algebraic to Geometric}, the following must hold: 
+    Let $r=t=\tol$. By \textbf{Theorem} \ref{thm:error-thresholds} Part $2$, the following must hold: 
     \begin{equation}
         | \bigcup\limits_{c\in\C}B_n(c,r) |=\sum\limits_{c\in\C}|B_n(c,r)|=|\C||B_n(c,r)|, \text{ for some arbitrary $c\in\C$} \label{eq:ball-union}
     \end{equation}
@@ -96,14 +95,14 @@ We may now prove the Sphere-Packing Bound.
     \begin{align*}
         | \bigcup\limits_{c\in\C}B_n(c,r)| &= |\C||B_n(c,r)| \leq q^n \\
         \implies |C| &\leq \frac{q^n}{|B_n(c,r)|} && \text{from (\ref{eq:ball-union}) and (\ref{eq:ball-ineq})}\\
-        \implies |C| &\leq \frac{q^n}{\sum\limits_{i=0}^r\binom{n}{i}(q-1)^i} && \text{by \textbf{Lemma} \ref{lem:ballz}}\\
-        \implies |C| &\leq \frac{q^n}{\sum\limits_{i=0}^t\binom{n}{i}(q-1)^i}
+        \implies |C| &\leq \frac{q^n}{\sum\limits_{i=0}^r\binom{n}{i}(q-1)^i}=\frac{q^n}{\sum\limits_{i=0}^t\binom{n}{i}(q-1)^i} && \text{by \textbf{Lemma} \ref{lem:ballz}}
     \end{align*}
+    \vspace{-10pt}
 \end{proof}
 Hamming bound allows up to capture the maximum efficiency of an error-correcting code.
-\begin{remark}\label{rem:sphr-pack-perfection}
-    A code is defined as \boxed{\text{perfect}} when the sphere-packing bound becomes an equality. This means that we can guarantee that any word (or sequence of digits) is associated with some codeword. This does not mean, however, that every string can be corrected. A Hamming code is an example of a perfect code.
-\end{remark}
-% \begin{example}[Hamming codes are perfect]
-%     Consider the $[3, 1]$ Hamming code. There are only 2 codewords within the set $\C$: $\{000, 111\}$
-% \end{example}
+\begin{definition}\label{def:perfect-code}
+    A code is perfect if and only if the Sphere Packing bound reaches an equality.
+\end{definition}
+\begin{example}[Example of Perfect Codes]\label{ex:perfect-code}
+    Repetition codes, Hamming codes, and Golay codes. We will discuss Hamming codes and Golay codes in the next sections.
+\end{example}
