@@ -6,11 +6,11 @@ The alternative approach discussed in the previous subsection relies on the noti
 \begin{definition}[Vector Syndrome]\label{def:vec-syndrome}
     For any vector $y\in\mathbb{F}_q^n$, the syndrome of $y$, $S(y)$, is:
     $$S(y)=Hy^T \text{ or equivalently, } S(y)=yH^T$$
-    where $H$ is a parity-check matrix for $\C$, defined in \textbf{Theorem} \ref{thm:generator-parity}. In particular, $S(\mathbf{y})=\mathbf{0} \iff \mathbf{y}\in\C$. A non-zero syndrome therefore establishes that an error has occurred, but a zero syndrome leaves it undetermined: the original codeword may have been corrupted into another codeword. \href{https://cseweb.ucsd.edu/classes/fa21/ece259-a/Lectures/lecture06-handout.pdf}{\colorbox{yellow}{[cite]}}
+    where $H$ is a parity-check matrix for $\C$, defined in \textbf{Theorem} \ref{thm:generator-parity}. In particular, $S(\mathbf{y})=\mathbf{0} \iff \mathbf{y}\in\C$. A non-zero syndrome therefore establishes that an error has occurred, but a zero syndrome leaves it undetermined: the original codeword may have been corrupted into another codeword. \cite{ucsd2021}
 \end{definition}
 
 \begin{lemma}\label{lem:t2-same-syndrome}
-    Two vectors $\mathbf{u},\mathbf{v}\in\Fq^n$ belong to the same coset of $\C$ if and only if $S(\mathbf{u})=S(\mathbf{v})$. \href{https://www.math.columbia.edu/~goldfeld/Syndrome%20Decoding.pdf}{\colorbox{yellow}{[cite]}}
+    Two vectors $\mathbf{u},\mathbf{v}\in\Fq^n$ belong to the same coset of $\C$ if and only if $S(\mathbf{u})=S(\mathbf{v})$. \cite{goldfeld}
 \end{lemma}
 \begin{proof}
     $(\implies)$ Suppose vectors $u,v$ are in the same coset of $\C$. By \textbf{Lemma} \ref{lem:t2-a-b}, $u-v\in\C$ holds. Let the codeword that $u-v$ represents be $c\in\C$. Then $S(u-v)=S(c)=0$.\\
@@ -27,16 +27,16 @@ Before defining the approach that uses vector syndromes (i.e. syndrome decoding)
 % There are $q^{n-k}$ distinct cosets by \textbf{Lemma} \ref{lem:t2-coset-partition}, and there are $q^{n-k}$ possible syndromes. The preceding lemma therefore establishes a one-to-one correspondence between cosets and syndromes. \href{https://cseweb.ucsd.edu/classes/fa21/ece259-a/Lectures/lecture06-handout.pdf}{\colorbox{yellow}{[cite]}}
 \begin{quote}
 If $\mathbf{y}=\mathbf{c}+\mathbf{e}$, then $S(\mathbf{y})=H(\mathbf{c}+\mathbf{e})^{T}
-  =\underbrace{H\mathbf{c}^{T}}_{\mathbf{0}}+H\mathbf{e}^{T}=S(\mathbf{e})$ \href{https://web.mit.edu/6.02/www/s2012/handouts/6.pdf}{\colorbox{yellow}{[cite]}}.\\The syndrome is determined by the error vector regardless of the codeword. 
+  =\underbrace{H\mathbf{c}^{T}}_{\mathbf{0}}+H\mathbf{e}^{T}=S(\mathbf{e})$ \cite{mit2012}.\\The syndrome is determined by the error vector regardless of the codeword. 
 % This allows us to identify the coset of the error using only the received word, providing the basis of syndrome decoding.
 \end{quote}
 
-To conclude our discussion on the decoding methods for error-correcting codes, we now present the algorithm for syndrome decoding, given $\mathbf{y}=\mathbf{c}+\mathbf{e}$ \href{https://www.math.columbia.edu/~goldfeld/Syndrome%20Decoding.pdf}{\colorbox{yellow}{[cite]}}:
+To conclude our discussion on the decoding methods for error-correcting codes, we now present the algorithm for syndrome decoding, given $\mathbf{y}=\mathbf{c}+\mathbf{e}$ \cite{goldfeld}:
 \begin{prose}[Algorithm: Syndrome Decoding]
     \begin{enumerate}
         \item Create a lookup table (LUT) with the coset leaders and their respective syndromes.
         \item Compute the syndrome of our received message, $S(\mathbf{y})=\mathbf{y}H^T$.
-        \item Find the same syndrome in the LUT, and the corresponding coset leader $\mathbf{e}$.
-        \item As the coset leader is the estimated error, subtract $\mathbf{e}$ from $\mathbf{y}$ to get codeword $\mathbf{c}$: $\mathbf{c}=\mathbf{y}-\mathbf{e}$.
+        \item Find the same syndrome in the LUT, and the corresponding coset leader $\mathbf{\hat{e}}$ (our estimated error).
+        \item Subtract $\mathbf{e}$ from $\mathbf{y}$ to get our estimated codeword $\mathbf{\hat{c}}$: $\mathbf{\hat{c}}=\mathbf{y}-\mathbf{\hat{e}}$.
     \end{enumerate}
 \end{prose}

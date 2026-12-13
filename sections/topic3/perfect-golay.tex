@@ -1,7 +1,7 @@
-Recall that the extended binary Golay code $\Golay{24}$ is a $\code{24}{12}{8}$ linear code. We construct the perfect binary Golay code $\Golay{23}$ by deleting the last coordinate of every codeword in $\Golay{24}$, an operation known as \defn{puncturing}. Equivalently, we delete the last column of its generator matrix to obtain a $12\times 23$ matrix $G_{23}$. \href{https://pages.mtu.edu/~tonchev/Coding-Theory-Tohoku-June-09.pdf}{\colorbox{yellow}{[cite]}}
+Recall that the extended binary Golay code $\Golay{24}$ is a $\code{24}{12}{8}$ linear code. We construct the perfect binary Golay code $\Golay{23}$ by deleting the last coordinate of every codeword in $\Golay{24}$, an operation known as \defn{puncturing}. Equivalently, we delete the last column of its generator matrix to obtain a $12\times 23$ matrix $G_{23}$. \cite{tonchev2009}
 
 \begin{theorem}[Perfect Binary Golay Code]\label{thm:t3-perfect-golay}
-    The code $\Golay{23}$ is a perfect $\code{23}{12}{7}$ binary linear code. \href{https://www.kkms.org/kkms/vol10_1/10113.pdf}{\colorbox{yellow}{[cite]}}
+    The code $\Golay{23}$ is a perfect $\code{23}{12}{7}$ binary linear code. \cite{yoonpark2002}
 \end{theorem} 
 \begin{proof}
     Since $\Golay{23}$ is the row space of $G_{23}$, it is a subspace of $\Ftwo^{23}$ and hence a linear code. To determine its dimension, consider any two distinct codewords $\mathbf{x},\mathbf{y}\in\Golay{24}$ and denote by $\mathbf{x}',\mathbf{y}'$ the respective codewords obtained by deleting their last coordinates. Since deleting one coordinate reduces the Hamming distance by at most one,
@@ -15,5 +15,5 @@ Recall that the extended binary Golay code $\Golay{24}$ is a $\code{24}{12}{8}$ 
 
     To see that the minimum distance is exactly $7$, choose any vector $\mathbf{v}\in\Ftwo^{23}$ with $\wt(\mathbf{v})=4$. Since $\mathbf{v}$ does not belong to the ball centered around $\mathbf{0}$, it must belong to a ball centered around some non-zero codeword $\mathbf{c}$. By triangle inequality,
     \[\Delta(\mathbf{0},\mathbf{c})\leq\Delta(\mathbf{0},\mathbf{v})+\Delta(\mathbf{v},\mathbf{c})\leq 4+3=7.\]
-    Combined with the lower bound of $7$, we establish that $d=7$. By \textbf{Theorem} \ref{thm:sphere-packing-bound}, we have attained equality in the sphere-packing bound, and so $\Golay{23}$ is perfect. \href{https://pages.mtu.edu/~tonchev/Coding-Theory-Tohoku-June-09.pdf}{\colorbox{yellow}{[cite]}} 
+    Combined with the lower bound of $7$, we establish that $d=7$. By \textbf{Theorem} \ref{thm:sphere-packing-bound}, we have attained equality in the sphere-packing bound, and so $\Golay{23}$ is perfect. \cite{tonchev2009} 
 \end{proof}

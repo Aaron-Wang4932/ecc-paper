@@ -9,7 +9,7 @@ B=\begin{pmatrix}
 \]
 Here, $\mathbf{1}$ is the column vector of eleven ones. Then, the \defn{extended binary Golay code} is defined as
 $\Golay{24}=\{\mathbf{u}G:\mathbf{u}\in\Ftwo^{12}\}$.
-\href{https://cryptography101.ca/wp-content/uploads/2024/04/coding-slides4.pdf}{\colorbox{yellow}{[cite]}}
+\cite{menezes2024}
 \end{definition}
 
 Note that $B$ is symmetric ($B=B^T$), and direct computation over $\Ftwo$ gives $B^2=I_{12}$. Thus $B$ is self-inverse, with $B^{-1}=B^T=B$.
@@ -20,8 +20,8 @@ For $\mathbf{x},\mathbf{y}\in\Ftwo^n$,
 \wt(\mathbf{x}+\mathbf{y})
 =\wt(\mathbf{x})+\wt(\mathbf{y})-2N(\mathbf{x},\mathbf{y}),
 \]
-where $N(\mathbf{x},\mathbf{y})$ is the number of coordinates in which both vectors contain a $1$.
-\end{lemma} \href{https://www.math.colostate.edu/~hulpke/lectures/m502/fa20.pdf}{\colorbox{yellow}{[insert citation]}}
+where $N(\mathbf{x},\mathbf{y})$ is the number of coordinates in which both vectors contain a $1$ \cite{hulpke2021}.
+\end{lemma}
 
 \begin{proof}
 The Hamming weights $\wt(\textbf{x})$ and $\wt(\textbf{y})$ count every common $1$ twice, while those positions sum to 0 over $\Ftwo$ in $\textbf{x}+\textbf{y}$ . Hence twice the number of common $1$-entries must be subtracted.
@@ -52,5 +52,5 @@ Since every generator row has weight divisible by $4$ and every codeword is a su
 Since every nonzero Hamming weight is divisible by $4$ and there exist generator rows of weight $8$, $d\in\{4,8\}$. It remains to exclude codewords of weight $4$. Let $\mathbf{c}=(\mathbf{x}\mid\mathbf{y})$, where $\mathbf{x},\mathbf{y}\in\Ftwo^{12}$. Since $G$ and $H$ generate the same code, matrix multiplication yields $\mathbf{c}=\mathbf{x}G=\mathbf{y}H.$
 
 Suppose $\wt(\mathbf{c})=4$. Then $\wt(\mathbf{x})+\wt(\mathbf{y})=4$, and at least one half has weight at most $2$. Thus $\mathbf{c}$ is a sum of either one or two distinct rows of $G$ or $H$. By examination of $B$, a single row has weight either $8$ or $12$; any two distinct rows of either generator matrix share exactly six common ones if one is the first row, and four otherwise. Hence, by \cref{lem:golay-weight-sum}, the sum of two distinct rows has weight $12+8-2(6)=8$ if one is the first row, and $8+8-2(4)=8$ otherwise. Neither case produces a codeword of weight $4$, reaching contradiction. Therefore, $d=8$. 
-\href{https://cryptography101.ca/wp-content/uploads/2024/04/coding-slides4.pdf}{\colorbox{yellow}{[cite]}}
+\cite{menezes2024}
 \end{proof}

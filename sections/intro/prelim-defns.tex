@@ -10,7 +10,7 @@ To eliminate this ambiguity, we restrict communication to a chosen subset of val
 % To analyze them, we need to precisely define some terms.
 
 \begin{definition}[$q$-ary Alphabet and Words]\label{def:alphabet}
-    A $q$-ary alphabet is a finite set $A_q$ consisting of $q$ distinct symbols (eg. $q=2$ is a binary alphabet; $q=26$ is isomorphic to the English alphabet). The space of all possible strings of length $n$ is $\Anq$, and a word of length $n$ is a vector $w\in$ $\Anq$.
+    A $q$-ary alphabet is a finite set $A_q$ consisting of $q$ distinct symbols (eg. $q=2$ is a binary alphabet; $q=26$ is isomorphic to the English alphabet). The space of all possible strings of length $n$ is $\Anq$, and a word of length $n$ is a vector $\mathbf{w}\in$ $\Anq$.
 \end{definition}
 
 \begin{definition}[$(n, M, d)$ code $\mathcal{C}$ over $A_q$]\label{def:code}
@@ -20,7 +20,7 @@ To eliminate this ambiguity, we restrict communication to a chosen subset of val
 \end{definition}
 
 \begin{definition}[Hamming Distance]\label{def:hamming-dist}
-    Given two code vectors $x,y\in \Anq$, the Hamming distance $\Delta(x,y)$ is the number of entries that differ between them. The Hamming Distance is a metric. (\href{https://www.math.toronto.edu/swastik/courses/rutgers/codes-S16/lec1.pdf}{\colorbox{yellow}{[cite]}})
+    Given two code vectors $x,y\in \Anq$, the Hamming distance $\Delta(x,y)$ is the number of entries that differ between them. The Hamming Distance is a metric. \cite{kopparty2016}
 \end{definition}
 
 
@@ -102,15 +102,15 @@ To eliminate this ambiguity, we restrict communication to a chosen subset of val
 % \end{prose}
 
 \begin{definition}[Minimum Distance $d$ for $\C$]\label{def:min-dist}
-    The smallest distance of any 2 vectors $x,y \in \C$, where \href{https://www.math.toronto.edu/swastik/courses/rutgers/codes-S16/lec1.pdf}{\colorbox{yellow}{[cite]}}: \[d=\min_{x,y\in \C, x\neq y}\left\{\Delta(x,y)\right\}\] 
+    The smallest distance of any 2 vectors $x,y \in \C$, where \cite{kopparty2016}: \[d=\min_{x,y\in \C, x\neq y}\left\{\Delta(x,y)\right\}\] 
 \end{definition}
 
 \begin{definition}[Hamming Weight]\label{def:hamming-weight}
-    Given a code vector $x$, its Hamming weight, $\wt$, is the number of non-zero entries defined as $\wt(x)=\Delta(x,\bf{0})$ \href{https://www.math.toronto.edu/swastik/courses/rutgers/codes-S16/lec1.pdf}{\colorbox{yellow}{[cite]}}.
+    Given a code vector $x$, its Hamming weight, $\wt$, is the number of non-zero entries defined as $\wt(x)=\Delta(x,\bf{0})$ \cite{kopparty2016}.
 \end{definition}
 
 \begin{definition}[Hamming Ball]\label{def:hamming-ball}
-    Let $\C$ be an arbitrary code set. A Hamming ball is a set of vectors $y\in \Anq$ centered around a codeword $c\in\C$ where $\Delta(y,c)\leq r$. In other words: \href{https://www.math.toronto.edu/swastik/courses/rutgers/codes-S16/lec1.pdf}{\colorbox{yellow}{[cite]}} $$B_n(c,r)=\left\{y\in \Anq: \Delta(y,c)\leq r\right\}.$$
+    Let $\C$ be an arbitrary code set. A Hamming ball is a set of vectors $y\in \Anq$ centered around a codeword $c\in\C$ where $\Delta(y,c)\leq r$. In other words: \cite{kopparty2016} $$B_n(c,r)=\left\{y\in \Anq: \Delta(y,c)\leq r\right\}.$$
 \end{definition}
 % \begin{remark}
 %     In practice, the code set $\C\subset\{0,1\}^n$, as machines process in binary. 

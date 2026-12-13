@@ -3,7 +3,7 @@ While the Sphere-Packing and Singleton bounds establish ceilings on how many cod
     Let $A_q$ be a $q$-ary alphabet of size $q \geq 2$, and let $n, d \in \mathbb{N}$ with $1 \leq d \leq n$. Then there exists a $(n,M,d)$-code $\C \subset \Anq$ such that
     \[M=|\C| \geq \frac{q^n}{\sum\limits_{k=0}^{d-1} \binom{n}{k}(q-1)^k}.\]
 \end{theorem}
-\begin{proof}\href{https://users.math.msu.edu/users/halljo/classes/codenotes/Topstuff.pdf}{\colorbox{yellow}{[cite]}}
+\begin{proof}\cite{hall2010}
     We prove this constructively by iteratively building a valid code $\C\subset \Anq$ through a greedy algorithm, then proving that the algorithm will terminate with a code of the desired size. 
 
     \paragraph{1) Greedy Construction.}

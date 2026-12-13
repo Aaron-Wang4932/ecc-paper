@@ -38,7 +38,7 @@ We can compare $\mathbf{s}_1$ with each column of $B$. If $\wt(\mathbf{s}_1+\mat
 This is analogous to Case 1, with the roles of $\mathbf{e}_1$ and $\mathbf{e}_2$ swapped. Using the second syndrome, if $\wt(\mathbf{s}_2)\leq3$, we get $\widehat{\mathbf{e}}=(\mathbf{0}\mid\mathbf{s}_2^T)$.
 
 \noindent\textbf{Case 4: $\wt(\mathbf{e}_1)=1$ and $\wt(\mathbf{e}_2)\leq2$.}
-Analogously to Case 2, we use the second syndrome and compare it with the columns of $B$. If $\wt(\mathbf{s}_2+\mathbf{b}_i)\leq2$ for some $i$, we get $\widehat{\mathbf{e}}=(\mathbf{u}_i\mid(\mathbf{s}_2+\mathbf{b}_i)^T)$. \href{https://cryptography101.ca/wp-content/uploads/2024/04/coding-slides4.pdf}{\colorbox{yellow}{[cite]}}
+Analogously to Case 2, we use the second syndrome and compare it with the columns of $B$. If $\wt(\mathbf{s}_2+\mathbf{b}_i)\leq2$ for some $i$, we get $\widehat{\mathbf{e}}=(\mathbf{u}_i\mid(\mathbf{s}_2+\mathbf{b}_i)^T)$. \cite{menezes2024}
 
 \noindent\textbf{Algorithm: Decoding $\Golay{24}$.}
 Since the actual error vector and its Hamming weight are unknown to the receiver, complete the following procedure for any codeword $r$ received:
@@ -48,10 +48,14 @@ Since the actual error vector and its Hamming weight are unknown to the receiver
     \item Otherwise, compute $\mathbf{s}_2=H\mathbf{r}^T$. If $\wt(\mathbf{s}_2)\leq3$, apply Case 3.
     \item Otherwise, compare $\mathbf{s}_2$ with each column $\mathbf{b}_i$ of $B$. If $\wt(\mathbf{s}_2+\mathbf{b}_i)\leq2$ for some $i$, apply Case 4.
 \end{enumerate}
-Stop at the first successful test and decode $\mathbf{r}$ with $\widehat{\mathbf{c}}=\mathbf{r}+\widehat{\mathbf{e}}$. If all four tests fail, the received word has more than three errors is beyond error-correcting capabilities. \href{https://cryptography101.ca/wp-content/uploads/2024/04/coding-slides4.pdf}{\colorbox{yellow}{[cite]}}
+Stop at the first successful test and decode $\mathbf{r}$ with $\widehat{\mathbf{c}}=\mathbf{r}+\widehat{\mathbf{e}}$. If all four tests fail, the received word has more than three errors is beyond error-correcting capabilities. \cite{menezes2024}
 
 \noindent\textbf{Correctness.}
 Since each successful test produces an error estimate $\widehat{\mathbf{e}}$ of weight at most $3$ with the same syndrome as $\mathbf{r}$, the corrected vector $\widehat{\mathbf{c}}=\mathbf{r}+\widehat{\mathbf{e}}$ belongs to $\Golay{24}$. By \textbf{Theorem} \ref{thm:error-thresholds}, such a codeword within distance $3$ of $\mathbf{r}$ is unique, so no further tests are necessary. Since the four cases exhaust all error patterns of weight at most $3$, the algorithm guarantees correction of up to three errors. 
+
+\begin{example}[Decoding $\Golay{24}$]
+Suppose Bob receives $\mathbf{r}=(001011000100\mid101100111100)$. Computing $\mathbf{s}_1=G\mathbf{r}^T=(010000101011)^T$, we obtain $\wt(\mathbf{s}_1)=5$, and direct computation gives $\wt(\mathbf{s}_1+\mathbf{b}_i)>2$ for all $i$. Thus, neither Case 1 nor Case 2 applies. Computing $\mathbf{s}_2=H\mathbf{r}^T=(110100011110)^T$, we have $\wt(\mathbf{s}_2)=7$, but $\mathbf{s}_2+\mathbf{b}_5=(001000001000)^T$ has weight $2$. Hence Case 4 yields $\widehat{\mathbf{e}}=(000010000000\mid001000001000)$, and we recover $\widehat{\mathbf{c}}=\mathbf{r}+\widehat{\mathbf{e}}=(001001000100\mid100100110100)$.
+\end{example}
 
 \begin{comment}
 \subsubsection{Syndrome Decoding}

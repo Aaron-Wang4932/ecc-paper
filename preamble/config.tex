@@ -58,3 +58,9 @@
 \crefname{definition}{Definition}{Definitions}
 \crefname{example}{Example}{Examples}
 \crefname{remark}{Remark}{Remarks}
+
+% Keep citation labels upright, including in italic theorem bodies.
+\makeatletter
+\let\matdOriginalCite\@cite
+\renewcommand{\@cite}[2]{\textup{\matdOriginalCite{#1}{#2}}}
+\makeatother
