@@ -31,7 +31,7 @@ is a parity-check matrix for $\C$. \cite{judson}
     GH^T=[I_k\mid P]\begin{bmatrix}P\\ I_{n-k}\end{bmatrix}
     =I_kP+PI_{n-k}=P+P=0 \quad \text{ by addition under $\mathbb{F}_2$}
     $$
-    Now, let $c\in\C$. To show $H$ is the parity-check matrix for $\C$, consider $cH^T$. Because we know $c=uG$ by \textbf{Definition} \ref{def:generator-matrix}, then $cH^T=uGH^T=0$. We have shown that $\C\subseteq \ker({H})$. To show equality, note that $\rank({H})=n-k$. By rank-nullity theorem, $\dim({\ker{(H)}})=\dim{(\mathbb{F}^n_2)}-\dim{(\ker({H}))}=n-n+k=k$. Since $\dim{(\C)}=k$, and our space is finite, $\C=\ker{(H)}$ is true. Therefore, $H$ is the parity-check matrix for $\C$.
+    Now, let $c\in\C$. To show $H$ is the parity-check matrix for $\C$, consider $cH^T$. Because we know $c=uG$ by \textbf{Definition} \ref{def:generator-matrix}, then $cH^T=uGH^T=0$. We have shown that $\C\subseteq \ker({H})$. To show equality, note that $\rank({H})=n-k$. By rank-nullity theorem, $\dim({\ker{(H)}})=\dim{(\mathbb{F}^n_2)}-\dim{(\rank({H}))}=n-n+k=k$. Since $\dim{(\C)}=k$, and our space is finite, $\C=\ker{(H)}$ holds. Thus, $H$ is the parity-check matrix for $\C$.
 \end{proof}
 
 % \begin{example}

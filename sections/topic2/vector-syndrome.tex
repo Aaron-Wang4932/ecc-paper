@@ -36,7 +36,7 @@ To conclude our discussion on the decoding methods for error-correcting codes, w
     \begin{enumerate}
         \item Create a lookup table (LUT) with the coset leaders and their respective syndromes.
         \item Compute the syndrome of our received message, $S(\mathbf{y})=\mathbf{y}H^T$.
-        \item Find the same syndrome in the LUT, and the corresponding coset leader $\mathbf{e}$.
-        \item As the coset leader is the estimated error, subtract $\mathbf{e}$ from $\mathbf{y}$ to get codeword $\mathbf{c}$: $\mathbf{c}=\mathbf{y}-\mathbf{e}$.
+        \item Find the same syndrome in the LUT, and the corresponding coset leader $\mathbf{\hat{e}}$ (our estimated error).
+        \item Subtract $\mathbf{e}$ from $\mathbf{y}$ to get our estimated codeword $\mathbf{\hat{c}}$: $\mathbf{\hat{c}}=\mathbf{y}-\mathbf{\hat{e}}$.
     \end{enumerate}
 \end{prose}
