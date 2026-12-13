@@ -1,6 +1,4 @@
-\begin{prose}[Bounding the Size of a Code]
 Given a fixed code block with length $n$ and minimum distance $d$, increasing the number of codewords allows for the representation of more distinct messages meanwhile the mandate for a large minimum distance forces those codewords to remain sufficiently separated. The Singleton bound gives an upper bound on the number of codewords that can satisfy both requirements of set length and distance $d$.
-\end{prose}
 
 \begin{theorem}[Singleton Bound]\label{thm:singleton}
 Let $\C\subset\Anq$ be a $q$-ary $(n,M,d)$ code. Then 
@@ -21,11 +19,8 @@ Let $\C\subset\Anq$ be a $q$-ary $(n,M,d)$ code. Then
     Since $\C$ contains more than $q^{\,n-d+1}$ codewords, then by pigeonhole principle, there must exist two distinct codewords
     $c_1,c_2\in\C$ that agree on all of their first $n-d+1$ coordinates.
 
-    There are then only
-    \[
-        n-(n-d+1)=d-1
-    \]
-    coordinates remaining in which $c_1$ and $c_2$ can differ. Therefore,
+    There are then only $n-(n-d+1)=d-1$ coordinates remaining in which $c_1$ and $c_2$ can differ. Therefore,
+    \vspace{-7pt}
     \[
         \Delta(c_1,c_2)\leq d-1<d.
     \]
@@ -34,9 +29,10 @@ Let $\C\subset\Anq$ be a $q$-ary $(n,M,d)$ code. Then
     \[
         M\leq q^{\,n-d+1}.
     \]
+    \vspace{-10pt}
 \end{proof}
 
-\begin{example}[Applying the Singleton Bound]\label{ex:singleton}
+\begin{example}\label{ex:singleton}
 Consider a binary $(5,M,3)$ code. Here $q=2$, $n=5$, and $d=3$.
 By \cref{thm:singleton},
 \[

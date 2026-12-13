@@ -62,13 +62,13 @@ In the previous subsection, we established that a code $\C$ can  correct up to $
 %     \end{itemize}
 %     With this idea in mind, how many non-overlapping spheres can we pack in our space $\Anq$ to correct as many corrupted words as possible?
 % \end{prose}
-Before tackling the Sphere-Packing Bound, we'll need a little proof on the volume of Hamming balls.
+% Before tackling the Sphere-Packing Bound, we'll need a little proof on the volume of Hamming balls.
 % Before we can tackle the Sphere-Packing Bound, we must first analyze the Hamming ball. Because the total ambient space $\Anq$ contains exactly $q^n$ words, each disjoint Hamming ball of radius $t$ claims a fixed fraction of that space. To determine the maximum number of balls (and therefore the maximum number of codewords $M = |\C|$) that can fit inside $\Anq$ without overlapping, we first count the exact number of words contained within a single Hamming ball.
 \begin{lemma}[Volume of a Hamming Ball]\label{lem:ballz}
     Let $c \in \Anq$ be any word of length $n$, and let $0 \leq r \leq n$ be an integer. The number of words in the Hamming ball $B_n(c, r)$ of radius $r$ centered at $c$ is
     \[|B_n(c, r)| = \sum_{i=0}^{r} \binom{n}{i}(q-1)^i.\]
 \end{lemma}
-\begin{proof}\mbox{}\\
+\begin{proof}
     Let $c\in\Anq$ and $r$ such that $0\le r\le n$. Any word $y \in \Anq$ is in $B_n(c, r)$ iff $\Delta(c, y) = i$ for some integer $0 \leq i \leq r$. Fix the distance $i$. To construct $y$ from $c$, we need to make the following choices:
     \begin{enumerate}
         \item Choose which $i$ of the $n$ coordinates will differ from $c$. There are $\binom{n}{i}$ ways of selecting.
@@ -99,7 +99,7 @@ We may now prove the Sphere-Packing Bound.
     \end{align*}
     \vspace{-10pt}
 \end{proof}
-Hamming bound allows up to capture the maximum efficiency of an error-correcting code.
+% Hamming bound allows up to capture the maximum efficiency of an error-correcting code.
 \begin{definition}\label{def:perfect-code}
     A code is perfect if and only if the Sphere Packing bound reaches an equality.
 \end{definition}
