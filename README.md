@@ -1,28 +1,8 @@
-# Paper Template
+# An Exploration of the Basics of Error-Correcting Codes
+In this mathematical survey paper, we explore the basis concepts, properties, and proofs relating to error-correcting codes. You can check it out in [`An_Exploration_of_the_Basics_of_Error_Correcting_Codes_Aaron_Amy_Jolie.pdf`](https://github.com/Aaron-Wang4932/ecc-paper/blob/main/An_Exploration_of_the_Basics_of_Error_Correcting_Codes_Aaron_Amy_Jolie.pdf)! This GitHub repository also stores our LaTeX source and bibliography files that helped format our paper. Hope you enjoy reading it :)
 
-## Structure
-```
-main.tex                 master file (only \input lines + title/abstract/bib)
-preamble/
-  packages.tex           all \usepackage lines
-  commands.tex           all custom macros (\F, \wt, \Golay, ...)
-  config.tex             layout + theorem environments + prose environment
-sections/
-  00_abstract.tex
-  01_introduction.tex
-  02_topic1.tex
-  03_topic2.tex
-  04_topic3.tex
-  05_conclusion.tex
-references.bib
-```
+## Abstract
+Reliable transmission of data through noisy channels and subsequent corruption motivates the study of error-correcting codes. The challenge lies in balancing efficiency of data representation with tolerance and robustness against error. In this paper, we establish the foundational mathematics underpinning coding theory through the concepts of Hamming distance \& weights, and characterize error detection and correction capabilities of general codes. We then explore and prove the Sphere-Packing, Singleton, and Gilbert-Varshamov bounds on code size. Thereafter, we investigate linear codes, exploit their algebraic structure to encode and decode through generator and parity-check matrices, cosets, and vector syndromes. We further examine perfect codes, duality and self-duality, and consolidate these ideas through the study of perfect codes such as Hamming and Golay codes.
 
-## Environments (defined in preamble/config.tex)
-theorem, lemma, corollary, proposition, definition, example, remark, proof, prose
-
-- All theorem-like environments share one counter, numbered within each section.
-- `prose` is a shaded block for plain explanatory text; the optional argument is a heading: `\begin{prose}[Heading] ... \end{prose}`.
-
-## Adding a section
-1. Create `sections/06_name.tex`.
-2. Add `\input{sections/06_name}` in `main.tex`.
+## Authors
+[@Aaron-Wang4932](https://github.com/Aaron-Wang4932), [@amyjyzhang44-wq](https://github.com/amyjyzhang44-wq), [@JolieeZhuu](https://github.com/JolieeZhuu)
