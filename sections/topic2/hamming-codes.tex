@@ -1,12 +1,12 @@
-Hamming codes address the issue of determining the location of bit errors by imposing multiple parity checks on subsets of a word, so that a single erroneous coordinate produces a distinct syndrome. \href{https://web.mit.edu/6.02/www/s2012/handouts/6.pdf}{\colorbox{yellow}{[cite]}}
+Hamming codes address the issue of determining the location of bit errors by imposing multiple parity checks on subsets of a word, so that a single erroneous coordinate produces a distinct syndrome. \cite{mit2012}
 
 \begin{definition}[Binary Hamming Code]\label{def:t2-hamming-code}
-    Let $r\in\mathbb{Z}, r\geq 2$ and $n=2^r-1$. Define $H_r\in\mathcal{M}_{r\times n}(\Ftwo)$ whose $i$-th column is the $r$-bit binary representation of $i$, for $1\leq i\leq n$. The binary Hamming code is \href{https://www.cs.cmu.edu/~venkatg/teaching/codingtheory/notes/notes1.pdf}{\colorbox{yellow}{[cite]}}
+    Let $r\in\mathbb{Z}, r\geq 2$ and $n=2^r-1$. Define $H_r\in\mathcal{M}_{r\times n}(\Ftwo)$ whose $i$-th column is the $r$-bit binary representation of $i$, for $1\leq i\leq n$. The binary Hamming code is \cite{guruswami2010linear}
     \[\C_{\mathrm{Ham}}^{(r)}=\{\mathbf{c}\in\Ftwo^n:H_r\mathbf{c}^{T}=\mathbf{0}\}.\]
 \end{definition}
 
 \begin{lemma}[Minimum Distance via the Parity-Check Matrix]\label{lem:t2-dependent-columns}
-    For a linear code $\C$ with parity-check matrix $H$, $d$ is the smallest number of columns of $H$ that form a linearly dependent set. \href{https://www.cs.cmu.edu/~venkatg/teaching/codingtheory/notfes/notes1.pdf}{\colorbox{yellow}{[cite]}}
+    For a linear code $\C$ with parity-check matrix $H$, $d$ is the smallest number of columns of $H$ that form a linearly dependent set. \cite{guruswami2010linear}
 \end{lemma}
 \begin{proof}
     Write $H=[\mathbf{h}_1\ \cdots\ \mathbf{h}_n]$, where $\mathbf{h}_i$ is the $i$-th column of $H$. For $\mathbf{c}=(c_1,\ldots,c_n), \mathbf{c}\neq \mathbf{0}$, we have
@@ -15,13 +15,13 @@ Hamming codes address the issue of determining the location of bit errors by imp
 \end{proof}
 
 \begin{theorem}\label{thm:t2-hamming-parameters}
-    The binary Hamming code $\C_{\mathrm{Ham}}^{(r)}$ is a $(2^r-1,2^r-1-r,3)_2$ linear code. \href{https://www.cs.cmu.edu/~venkatg/teaching/codingtheory/notes/notes1.pdf}{\colorbox{yellow}{[cite]}}
+    The binary Hamming code $\C_{\mathrm{Ham}}^{(r)}$ is a $(2^r-1,2^r-1-r,3)_2$ linear code. \cite{guruswami2010linear}
 \end{theorem}
 \begin{proof}
     The columns of $H_r$ corresponding to powers of $2$ form the standard basis of $\Ftwo^r$, so $H_r$ has rank $r$. By the rank-nullity theorem, the dimension of its null space is $k=n-r=2^r-1-r$. All columns of $H_r$ are non-zero and distinct. As the only non-zero scalar in $\Ftwo$ is $1$, any two columns are linearly independent. Notice that $\mathbf{h}_1+\mathbf{h}_2+\mathbf{h}_3=\mathbf{0}$. Then by \textbf{Lemma} \ref{lem:t2-dependent-columns}, the minimum distance is $3$.
 \end{proof}
 
-By \textbf{Theorem} \ref{thm:error-thresholds}, a Hamming code can detect up to two error bits or correct one. These are separate guarantees since if we decode assuming one error, we cannot distinguish a single error from two errors. \href{https://web.mit.edu/6.02/www/s2012/handouts/6.pdf}{\colorbox{yellow}{[cite]}}
+By \textbf{Theorem} \ref{thm:error-thresholds}, a Hamming code can detect up to two error bits or correct one. These are separate guarantees since if we decode assuming one error, we cannot distinguish a single error from two errors. \cite{mit2012}
 
 % \begin{example}[The $(7,4,3)_2$ Hamming Code]\label{ex:t2-hamming-743}
 %     Taking $r=3$, we have $n=7$, $k=4$, and the parity-check matrix \href{https://www.cs.cmu.edu/~venkatg/teaching/codingtheory/notes/notes1.pdf}{\colorbox{yellow}{[cite]}}
@@ -39,7 +39,7 @@ By \textbf{Theorem} \ref{thm:error-thresholds}, a Hamming code can detect up to 
 % \end{example}
 
 \paragraph{Connection to Perfect Codes.}
-\textbf{Example} \ref{ex:perfect-code} states that Hamming codes are perfect. We will show this now. The Hamming code has $2^{n-r}$ codewords, and $d=3$ gives a correction radius of $1$. Substituting into \textbf{Theorem} \ref{thm:sphere-packing-bound} (Sphere-Packing Bound), we obtain \href{https://www.cs.cmu.edu/~venkatg/teaching/codingtheory/notes/notes1.pdf}{\colorbox{yellow}{[cite]}}
+\textbf{Example} \ref{ex:perfect-code} states that Hamming codes are perfect. We will show this now. The Hamming code has $2^{n-r}$ codewords, and $d=3$ gives a correction radius of $1$. Substituting into \textbf{Theorem} \ref{thm:sphere-packing-bound} (Sphere-Packing Bound), we obtain \cite{guruswami2010linear}
 \[|\C_{\mathrm{Ham}}^{(r)}|\sum_{i=0}^1\binom{n}{i}
   =2^{n-r}(1+n)=2^{n-r}2^r=2^n.\]
-Hence the Hamming code is perfect by \textbf{Definition} \ref{def:perfect-code}.\href{https://www.cs.cmu.edu/~venkatg/teaching/codingtheory/notes/notes1.pdf}{\colorbox{yellow}{[cite1]}} \href{https://cseweb.ucsd.edu/classes/fa21/ece259-a/Lectures/lecture06-handout.pdf}{\colorbox{yellow}{[cite2]}}
+Hence the Hamming code is perfect by \textbf{Definition} \ref{def:perfect-code}. \cite{guruswami2010linear,ucsd2021}

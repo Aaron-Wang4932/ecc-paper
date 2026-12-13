@@ -7,13 +7,13 @@ We conclude this section by considering the relationship between a code and the 
 % \end{definition}
 
 \begin{definition}[Dual Code]\label{def:t2-dual-code}
-    Given an $(n,k)_q$ linear code $\C$, its dual code, denoted $\C^\perp$, is the set of all vectors orthogonal to every codeword of $\C$: \href{https://www.cs.cmu.edu/~venkatg/teaching/codingtheory/notes/notes1.pdf}{\colorbox{yellow}{[cite]}}
+    Given an $(n,k)_q$ linear code $\C$, its dual code, denoted $\C^\perp$, is the set of all vectors orthogonal to every codeword of $\C$: \cite{guruswami2010linear}
     \[\C^\perp=\{\mathbf{u}\in\Fq^n:\mathbf{u}\cdot\mathbf{c}=0\text{ for all }\mathbf{c}\in\C\}.\]
     We define $\mathbf{u}\cdot \mathbf{v}$ using the standard inner product modulo $q$. Vectors are orthogonal iff $\mathbf{u}\cdot \mathbf{v}=0$.
 \end{definition}
 
 \begin{proposition}[Generator and Parity-Check Matrices of the Dual]\label{prop:t2-dual-matrices}
-    If $G$ and $H$ are respectively the generator and parity-check matrices of an $(n,k)_q$ linear code $\C$, then $\C^\perp$ is an $(n,n-k)_q$ linear code, with generator matrix $H$ and parity-check matrix $G$. Moreover, $(\C^\perp)^\perp=\C$. \href{https://www.cs.cmu.edu/~venkatg/teaching/codingtheory/notes/notes1.pdf}{\colorbox{yellow}{[cite1]}} \href{https://www.math.columbia.edu/~goldfeld/Syndrome%20Decoding.pdf}{\colorbox{yellow}{[cite2]}}
+    If $G$ and $H$ are respectively the generator and parity-check matrices of an $(n,k)_q$ linear code $\C$, then $\C^\perp$ is an $(n,n-k)_q$ linear code, with generator matrix $H$ and parity-check matrix $G$. Moreover, $(\C^\perp)^\perp=\C$. \cite{guruswami2010linear,goldfeld}
 \end{proposition}
 \begin{proof}
     Let $\mathbf{g}_1,\ldots,\mathbf{g}_k$ be the rows of $G$. Since these rows form a basis for $\C$, a vector $\mathbf{u}\in\Fq^n$ is orthogonal to every codeword if and only if it is orthogonal to each $\mathbf{g}_i$. Hence
@@ -30,6 +30,6 @@ We conclude this section by considering the relationship between a code and the 
     A linear code $\C$ is self-dual if $\C=\C^\perp$.
 \end{definition}
 
-By \textbf{Proposition} \ref{prop:t2-dual-matrices}, a self-dual code satisfies $k=n-k$, or $n=2k$. It is possible for a linear code to be its own dual as non-zero vectors can be orthogonal to itself, (e.g. $(1,1)\cdot(1,1)=0$ over $\Ftwo$) \href{https://www.cs.cmu.edu/~venkatg/teaching/codingtheory/notes/notes1.pdf}{\colorbox{yellow}{[cite2]}}.
+By \textbf{Proposition} \ref{prop:t2-dual-matrices}, a self-dual code satisfies $k=n-k$, or $n=2k$. It is possible for a linear code to be its own dual as non-zero vectors can be orthogonal to itself, (e.g. $(1,1)\cdot(1,1)=0$ over $\Ftwo$) \cite{guruswami2010linear}.
 
 Having seen a family of perfect codes and introduced self-duality, we are now equipped to study the binary Golay codes in the next section, for which these two notions are particularly relevant. 
