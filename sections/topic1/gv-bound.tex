@@ -1,9 +1,9 @@
-While the Sphere-Packing and Singleton bounds establish strict ceilings on how many codewords can fit into $A^n_q$ for a given minimum distance $d$, they are pessimistic results, so to speak. They inform of what is impossible, without guaranteeing that some non-trivial code actually exists at all. In practice, we often need the opposite: a constructive lower bound that guarantees that a reasonably large code satisfying any minimum distance threshold can always be built. This is the Gilbert-Varshamov bound.
+While the Sphere-Packing and Singleton bounds establish ceilings on how many codewords can fit into $A^n_q$ for a given $d$, they are pessimistic results. They inform of what is impossible, without guaranteeing that some non-trivial code exists at all. In practice, we often need the opposite: a constructive lower bound that guarantees that a reasonably large code satisfying any minimum distance threshold can always be built. This is the Gilbert-Varshamov bound.
 \begin{theorem}[Gilbert-Varshamov Bound]\label{thm:gv-bound}
     Let $A_q$ be a $q$-ary alphabet of size $q \geq 2$, and let $n, d \in \mathbb{N}$ with $1 \leq d \leq n$. Then there exists a $(n,M,d)$-code $\C \subset \Anq$ such that
     \[M=|\C| \geq \frac{q^n}{\sum\limits_{k=0}^{d-1} \binom{n}{k}(q-1)^k}.\]
 \end{theorem}
-\begin{proof}\mbox{}\\\href{https://users.math.msu.edu/users/halljo/classes/codenotes/Topstuff.pdf}{\colorbox{yellow}{[cite]}}
+\begin{proof}\href{https://users.math.msu.edu/users/halljo/classes/codenotes/Topstuff.pdf}{\colorbox{yellow}{[cite]}}
     We prove this constructively by iteratively building a valid code $\C\subset \Anq$ through a greedy algorithm, then proving that the algorithm will terminate with a code of the desired size. 
 
     \paragraph{1) Greedy Construction.}
@@ -28,7 +28,5 @@ While the Sphere-Packing and Singleton bounds establish strict ceilings on how m
     Taking cardinalities, and noting that the balls may overlap, we obtain
     \[q^n = \left|\Anq\right| = \left| \bigcup_{j=1}^{M} B_n(x_j, d - 1) \right| \leq \sum_{j=1}^{M} \big|B_n(x_j, d - 1)\big|.\]
     By \textbf{Lemma \ref{lem:ballz}}, every Hamming ball of radius $d - 1$ in $\Anq$ has identical volume $V = \sum_{k=0}^{d-1} \binom{n}{k}(q-1)^k$. Substituting this into the inequality yields
-    \[q^n \leq M \cdot \sum_{k=0}^{d-1} \binom{n}{k}(q-1)^k \implies |\C| = M \geq \frac{q^n}{\sum\limits_{k=0}^{d-1} \binom{n}{k}(q-1)^k},\]
-    as required.
-    
+    \[q^n \leq M \cdot \sum_{k=0}^{d-1} \binom{n}{k}(q-1)^k \implies |\C| = M \geq \frac{q^n}{\sum\limits_{k=0}^{d-1} \binom{n}{k}(q-1)^k}\]
 \end{proof}

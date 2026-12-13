@@ -1,7 +1,7 @@
 % By organizing the entire ambient space $\Fq^n$ into translations of $\C$, it will later allow us to characterize the possible errors in a received word.
-
+Through cosets, we can identify the set of strings that an error vector could produce to deduce the most probable codeword. Before covering decoding methods, we must first provide a few definitions and lemmas.
 \begin{definition}[Coset]\label{def:coset}
-    Let $\C$ be an $(n,k)_q$ linear code and $\mathbf{a}\in\Fq^n$. The coset of $\mathbf{a}$ with respect to $\C$ is defined as \href{https://cseweb.ucsd.edu/classes/fa21/ece259-a/Lectures/lecture06-handout.pdf}{\colorbox{yellow}{[cite]}}
+    Let $\C$ be a $(n,k)_q$ linear code, $\mathbf{a}\in\Fq^n$. The coset of $\mathbf{a}$ with respect to $\C$ is \href{https://cseweb.ucsd.edu/classes/fa21/ece259-a/Lectures/lecture06-handout.pdf}{\colorbox{yellow}{[cite]}}
     \[\mathbf{a}+\C=\{\mathbf{a}+\mathbf{c}:\mathbf{c}\in\C\}.\]
 \end{definition}
 
@@ -13,6 +13,7 @@
 \begin{lemma}\label{lem:t2-belongs}
     Every vector in $\Fq^n$ belongs to some coset of $\C$. \href{https://cseweb.ucsd.edu/classes/fa21/ece259-a/Lectures/lecture06-handout.pdf}{\colorbox{yellow}{[cite]}}
 \end{lemma}
+\vspace{-10pt}
 \begin{proof}
     Since $\C$ is a subspace, $\mathbf{0}\in\C$. For any $\mathbf{a}\in\Fq^n$, it follows that $\mathbf{a}+\mathbf{0}=\mathbf{a}\in\mathbf{a}+\C$.
 \end{proof}
@@ -20,10 +21,10 @@
 \begin{lemma}\label{lem:t2-a-b}
     Two vectors $\mathbf{a},\mathbf{b}\in\Fq^n$ belong to the same coset of $\C$ if and only if $\mathbf{a}-\mathbf{b}\in\C$. \href{https://cseweb.ucsd.edu/classes/fa21/ece259-a/Lectures/lecture06-handout.pdf}{\colorbox{yellow}{[cite]}}
 \end{lemma}
+\vspace{-10pt}
 \begin{proof}
     $(\implies)$ Suppose $\mathbf{a},\mathbf{b}$ belong to the same coset $\mathbf{v}+\C$. Then for some $\mathbf{c}_1,\mathbf{c}_2\in\C$, $\mathbf{a}=\mathbf{v}+\mathbf{c}_1$ and $\mathbf{b}=\mathbf{v}+\mathbf{c}_2.$
-    Hence $\mathbf{a}-\mathbf{b}=\mathbf{c}_1-\mathbf{c}_2\in\C$, since $\C$ is a subspace.
-
+    Hence $\mathbf{a}-\mathbf{b}=\mathbf{c}_1-\mathbf{c}_2\in\C$, since $\C$ is a subspace.\\
     $(\impliedby)$ Suppose $\mathbf{a}-\mathbf{b}=\mathbf{c}\in\C$. Then $\mathbf{a}=\mathbf{b}+\mathbf{c}\in\mathbf{b}+\C$. By \textbf{Lemma} \ref{lem:t2-belongs}, $\mathbf{b}\in\mathbf{b}+\C$ as well.
 \end{proof}
 
@@ -32,57 +33,48 @@
 \end{lemma}
 \begin{proof}
     Suppose $\mathbf{a}+\C$ and $\mathbf{b}+\C$ have a common element $\mathbf{z}$. Then there exist $\mathbf{c}_1,\mathbf{c}_2\in\C$ such that
-    \[\mathbf{z}=\mathbf{a}+\mathbf{c}_1=\mathbf{b}+\mathbf{c}_2
-      \implies \mathbf{a}-\mathbf{b}=\mathbf{c}_2-\mathbf{c}_1\in\C.\]
+    $\mathbf{z}=\mathbf{a}+\mathbf{c}_1=\mathbf{b}+\mathbf{c}_2
+      \implies \mathbf{a}-\mathbf{b}=\mathbf{c}_2-\mathbf{c}_1\in\C.$
     For any $\mathbf{c}\in\C$, $\mathbf{a}+\mathbf{c}=\mathbf{b}+(\mathbf{c}_2-\mathbf{c}_1+\mathbf{c})\in\mathbf{b}+\C.$
-    Thus $\mathbf{a}+\C\subseteq\mathbf{b}+\C$. Both cosets have equal finite cardinality $q^k$, so they are identical. By \textbf{Lemma} \ref{lem:t2-belongs}, they collectively cover $\Fq^n$, since every vector has to be in a coset. So either two cosets are identical or completely disjoint. As $|\Fq^n|=q^n$, the number of distinct cosets is $q^n/q^k=q^{n-k}$.
+    Thus $\mathbf{a}+\C\subseteq\mathbf{b}+\C$. Both cosets have finite size $q^k$, so they are identical. By \textbf{Lemma} \ref{lem:t2-belongs}, they cover $\Fq^n$, so either two cosets are identical or disjoint. As $|\Fq^n|=q^n$, the number of distinct cosets is $q^n/q^k=q^{n-k}$.
 \end{proof}
 
 \begin{definition}[Coset Leader]\label{def:coset-leader}
     A coset leader $\mathbf{a}_i$ is a chosen vector of minimum Hamming weight in its coset. In the event that multiple vectors attain this minimum, we choose one of them arbitrarily. The leader of the trivial coset, $\mathbf{0}+\C$, is $\mathbf{0}$. \href{https://cseweb.ucsd.edu/classes/fa21/ece259-a/Lectures/lecture06-handout.pdf}{\colorbox{yellow}{[cite]}}
 \end{definition}
 
-\paragraph{Constructing Cosets.}
-We can iteratively construct all distinct cosets and their leaders. \href{https://www.math.columbia.edu/~goldfeld/Syndrome%20Decoding.pdf}{\colorbox{yellow}{[cite]}}
-\begin{enumerate}
-    \item Begin with the trivial coset $\mathbf{a}_0+\C=\C$, where $\mathbf{a}_0=\mathbf{0}$.
-    \item If there remain vectors of $\Fq^n$ not contained in any constructed coset, choose the vector, $\mathbf{a}_i$, of minimum Hamming weight.
-    \item Add $\mathbf{a}_i$ to every codeword to form $\mathbf{a}_i+\C$; repeat Step 2 until all vectors are accounted for.
-\end{enumerate}
-By \textbf{Lemma} \ref{lem:t2-coset-partition}, every new coset is disjoint from those already constructed. Thus, all vectors in the new coset were available at the selection step, making $\mathbf{a}_i$ a coset leader. The procedure terminates after exactly $q^{n-k}$ cosets.
+% \paragraph{Constructing Cosets.}
+% We can iteratively construct all distinct cosets and their leaders. \href{https://www.math.columbia.edu/~goldfeld/Syndrome%20Decoding.pdf}{\colorbox{yellow}{[cite]}}
+% \begin{enumerate}
+%     \item Begin with the trivial coset $\mathbf{a}_0+\C=\C$, where $\mathbf{a}_0=\mathbf{0}$.
+%     \item If there remain vectors of $\Fq^n$ not contained in any constructed coset, choose the vector, $\mathbf{a}_i$, of minimum Hamming weight.
+%     \item Add $\mathbf{a}_i$ to every codeword to form $\mathbf{a}_i+\C$; repeat Step 2 until all vectors are accounted for.
+% \end{enumerate}
+% By \textbf{Lemma} \ref{lem:t2-coset-partition}, every new coset is disjoint from those constructed. Thus, all vectors in the new coset were available at the selection step, making $\mathbf{a}_i$ a coset leader. The procedure terminates after $q^{n-k}$ cosets.
 
 \begin{definition}[Standard Array]\label{def:standard-array}
     The standard array of a linear code $\C$ arranges the vectors of $\Fq^n$ into $q^{n-k}$ rows and $q^k$ columns. Its first row lists the codewords, beginning with $\mathbf{0}$; each subsequent row is obtained by adding a distinct non-zero coset leader to this first row. \href{https://cseweb.ucsd.edu/classes/fa21/ece259-a/Lectures/lecture06-handout.pdf}{\colorbox{yellow}{[cite]}}
 \end{definition}
 
-% \begin{example}[Construction of a Standard Array]\label{ex:t2-standard-array}
-%     Consider the binary linear code $\C=\{000,111\}$, i.e. the length-$3$ repetition code. \href{https://www.cs.cmu.edu/~venkatg/teaching/codingtheory/notes/notes1.pdf}{\colorbox{yellow}{[cite]}} We have $n=3$, $k=1$, and thus $2^{3-1}=4$ distinct cosets, each of cardinality $2$. Using the construction above, we may choose $100$ as our first non-zero leader, since it has weight $1$ and does not belong to $\C$. Its coset is
-%     \[100+\C=\{100+000,100+111\}=\{100,011\}.\]
-%     All arithmetic is performed over $\Ftwo$. Repeating the same procedure with $010$ and $001$ gives the standard array below (the construction follows \href{https://cseweb.ucsd.edu/classes/fa21/ece259-a/Lectures/lecture06-handout.pdf}{[Cite]}):
-%     \[
-%     \begin{array}{c|c}
-%         \text{Coset leader} & \text{Other vector}\\ \hline
-%         000 & 111\\
-%         100 & 011\\
-%         010 & 101\\
-%         001 & 110
-%     \end{array}
-%     \]
-%     All eight vectors of $\Ftwo^3$ now appear exactly once.
-% \end{example}
+\begin{example}[Construction of a Standard Array]\label{ex:t2-standard-array}
+    Consider the binary linear code $\C=\{000,111\}$. We have $n=3$, $k=1$, and thus $2^{3-1}=4$ distinct cosets, each of size $2$. $000$ must be a coset leader, thus we can generate its coset like so: $\{000, 111\}$. With leftover vectors, we may choose $100$ as our next leader, with minimum weight $1$. Its coset is $\{100,011\}.$ Repeating this for $010$ and $001$, we get this standard array:
+    \[
+    \begin{array}{c|c|c}
+        \text{} & \text{000} & \text{111}\\ \hline
+        000 & 000 & 111 \\
+        100 & 100 & 011 \\
+        010 & 010 & 101 \\
+        001 & 001 & 110
+    \end{array}
+    \]
+\end{example}
 
 \paragraph{Relevance to Error Correction.}
-Suppose $\mathbf{c}\in\C$ was transmitted and $\mathbf{y}=\mathbf{c}+\mathbf{e}$ was received, where $\mathbf{e}\in\Fq^n$ is the error vector. Since $\C$ is closed under taking additive inverses, the set of all possible error vectors consistent with $\mathbf{y}$ is \href{https://cseweb.ucsd.edu/classes/fa21/ece259-a/Lectures/lecture06-handout.pdf}{\colorbox{yellow}{[cite]}}
-\[\{\mathbf{y}-\mathbf{c}:\mathbf{c}\in\C\}=\mathbf{y}+\C.\]
-Moreover, $\Delta(\mathbf{y},\mathbf{c})=\wt(\mathbf{y}-\mathbf{c})=\wt(\mathbf{e})$. Hence, finding a nearest codeword is equivalent to finding a minimum-weight vector in the coset of $\mathbf{y}$. This motivates the use of coset leaders for decoding.
+Given a message, $\mathbf{y}=\mathbf{c}+\mathbf{e}$, where $\mathbf{e}$ is our error vector, we want to $\mathbf{c}$. A standard array is one approach, by finding which column $\mathbf{y}$ belongs to, but it is expensive to generate all $q^n$ strings if $q$ and $n$ is large. An alternative approach is to determine the coset $\mathbf{y}$ belongs to. Its coset leader will denote the most common error vector, so we can rearrange $\mathbf{c}=\mathbf{y}-\mathbf{e}$. Although the coset leader is not always the true error, if the number of errors falls below threshold $t$, we can say it is guaranteed.
 
 \begin{lemma}[Uniqueness of Low-Weight Coset Leaders]\label{lem:t2-unique-leader}
     Let $\C$ have minimum distance $d$ and let $t=\tol$. If $\wt(\mathbf{e})\leq t$, then $\mathbf{e}$ is the unique coset leader of $\mathbf{e}+\C$. \href{https://cseweb.ucsd.edu/classes/fa21/ece259-a/Lectures/lecture06-handout.pdf}{\colorbox{yellow}{[cite]}}
 \end{lemma}
 \begin{proof}
-    Suppose there exists a distinct $\mathbf{e}'\in\mathbf{e}+\C$ with $\wt(\mathbf{e}')\leq\wt(\mathbf{e})$. By \textbf{Lemma} \ref{lem:t2-a-b}, $\mathbf{e}'-\mathbf{e}$ is a non-zero codeword. However, the triangle inequality for Hamming distance gives
-    \[\wt(\mathbf{e}'-\mathbf{e})\leq\wt(\mathbf{e}')+\wt(\mathbf{e})\leq 2t<d,\]
-    contradicting \textbf{Lemma} \ref{lem:t2-min-weight}.
+    Suppose $\exists \mathbf{e}'\in\mathbf{e}+\C, \mathbf{e}'\neq \mathbf{e}$ with $\wt(\mathbf{e}')\leq\wt(\mathbf{e})$. By \textbf{Lemma} \ref{lem:t2-a-b}, $\mathbf{e}'-\mathbf{e}\in\C\backslash\{\mathbf{0}\}$. However, by triangle inequality: $\wt(\mathbf{e}'-\mathbf{e})\leq\wt(\mathbf{e}')+\wt(\mathbf{e})\leq 2t<d$, contradicting \textbf{Lemma} \ref{lem:t2-min-weight}. So $\mathbf{e}$ is unique.
 \end{proof}
-
-Hence, whenever the number of errors is within the correction threshold, the corresponding coset leader is the true error vector. So how do we identify the appropriate coset from a received vector?

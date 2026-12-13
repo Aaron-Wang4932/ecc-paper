@@ -7,8 +7,8 @@ Suppose that Alice sends a codeword $c\in\mathcal{C}$ across a channel to Bob, t
 % Intuitively, detecting an error requires that noise cannot corrupt one valid codeword enough to form another valid codeword, and that correcting error requires $y$ to be ``closer'' to $c$ than any other codeword in $\mathcal{C}$. The following theorem formalizes this:
 The following theorem formalizes the methods required:
 
-\begin{theorem}[Error Detection and Correction Thresholds]\label{thm:error-thresholds}
-Let $\mathcal{C} \subset A_q^n$ be a code with minimum distance $d$. Then:
+\begin{theorem}[Error Detection \& Correction Thresholds]\label{thm:error-thresholds}
+Let $\mathcal{C}$ be a code with minimum distance $d$. Then:
 \begin{enumerate}
     \item $\mathcal{C}$ can \textbf{detect} up to $t$ errors if and only if $d \ge t + 1$ (equivalently, $t \le d - 1$).
     \item $\mathcal{C}$ can \textbf{correct} up to $t$ errors if and only if $d \ge 2t + 1$ (equivalently, $t \le \left\lfloor \frac{d-1}{2} \right\rfloor$).
@@ -37,6 +37,6 @@ Let $\mathcal{C} \subset A_q^n$ be a code with minimum distance $d$. Then:
         &=2\cdot\left\lfloor\frac{d-1}{2}\right\rfloor\leq d-1<d
     \end{align*}
     This contradicts our condition that $\C$ has a minimum distance $d$, since we have found 2 codewords where the Hamming distance is strictly less. Thus, $x$ must be recoverable.
-    
     \end{enumerate}
+    \vspace{-10pt}
 \end{proof}

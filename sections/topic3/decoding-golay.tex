@@ -1,3 +1,59 @@
+By \textbf{Theorem} \ref{thm:error-thresholds}, both $\Golay{23}$ and $\Golay{24}$ can correct up to three errors, while they can detect up to six and seven errors, respectively. Unlike $\Golay{23}$, however, $\Golay{24}$ is not perfect, since
+\[
+|\Golay{24}|\sum_{i=0}^{3}\binom{24}{i}
+=2^{12}\cdot2325<2^{24}.
+\]
+Thus, while every received word in $\Ftwo^{23}$ has a unique codeword within Hamming distance $3$, this is not always the case for received words in $\Ftwo^{24}$.
+
+From \textbf{Lemma} \ref{lem:t2-coset-partition}, a binary linear code of length $n$ and dimension $k$ has $2^{n-k}$ distinct cosets. Since each coset corresponds to a unique syndrome, $\Golay{23}$ has $2^{11}$ possible syndromes of length $11$, while $\Golay{24}$ has $2^{12}$ possible syndromes of length $12$. Instead of constructing a lookup table of coset leaders and their respective syndromes, we exploit the structure and self-duality of $\Golay{24}$ to determine the error vector.
+
+Recall from \textbf{Theorem} \ref{thm:g24} that $G=[I_{12}\mid B]$ and $H=[B\mid I_{12}]$ both serve as generator and parity-check matrices for $\Golay{24}$. Suppose Alice transmits $\mathbf{c}\in\Golay{24}$ and Bob receives $\mathbf{r}=\mathbf{c}+\mathbf{e}$, where $\mathbf{e}$ is the unknown error vector. Write $\mathbf{r}=(\mathbf{x}\mid\mathbf{y})$ and $\mathbf{e}=(\mathbf{e}_1\mid\mathbf{e}_2)$, where each half is a vector in $\Ftwo^{12}$. Since $G\mathbf{c}^T=H\mathbf{c}^T=\mathbf{0}$, we can compute two syndromes:
+\[
+\begin{aligned}
+\mathbf{s}_1
+&=G\mathbf{r}^T=G(\mathbf{c}+\mathbf{e})^T
+=G\mathbf{e}^T=\mathbf{e}_1^T+B\mathbf{e}_2^T,\\
+\mathbf{s}_2
+&=H\mathbf{r}^T=H(\mathbf{c}+\mathbf{e})^T
+=H\mathbf{e}^T=B\mathbf{e}_1^T+\mathbf{e}_2^T.
+\end{aligned}
+\]
+Suppose that at most three errors occurred. Since $\wt(\mathbf{e})=\wt(\mathbf{e}_1)+\wt(\mathbf{e}_2)\leq3$, at least one half of the received word contains at most one error. This gives four possible cases. Let $\mathbf{b}_i$ denote the $i$-th column of $B$, and $\mathbf{u}_i\in\Ftwo^{12}$ denote the $i$-th standard basis row vector.
+
+\noindent\textbf{Case 1: $\wt(\mathbf{e}_1)\leq3$ and $\wt(\mathbf{e}_2)=0$.}
+Then, $\mathbf{e}_2=\mathbf{0}$ and so
+$\mathbf{s}_1=\mathbf{e}_1^T+B\mathbf{0}^T=\mathbf{e}_1^T$.
+Thus, if $\wt(\mathbf{s}_1)\leq3$, we obtain the error estimate $\widehat{\mathbf{e}}=(\mathbf{s}_1^T\mid\mathbf{0})$. In particular, if $\mathbf{s}_1=\mathbf{0}$, no correction is required.
+
+\noindent\textbf{Case 2: $\wt(\mathbf{e}_1)\leq2$ and $\wt(\mathbf{e}_2)=1$.}
+Since exactly one error occurs in the second half, $\mathbf{e}_2=\mathbf{u}_i$ for some $i\in\{1,\ldots,12\}$. Then
+\[
+\mathbf{s}_1=\mathbf{e}_1^T+B\mathbf{u}_i^T
+=\mathbf{e}_1^T+\mathbf{b}_i
+\implies \mathbf{e}_1^T=\mathbf{s}_1+\mathbf{b}_i.
+\]
+We can compare $\mathbf{s}_1$ with each column of $B$. If $\wt(\mathbf{s}_1+\mathbf{b}_i)\leq2$ for some $i$, then the error estimate $\widehat{\mathbf{e}}=((\mathbf{s}_1+\mathbf{b}_i)^T\mid\mathbf{u}_i)$.
+
+\noindent\textbf{Case 3: $\wt(\mathbf{e}_1)=0$ and $\wt(\mathbf{e}_2)\leq3$.}
+This is analogous to Case 1, with the roles of $\mathbf{e}_1$ and $\mathbf{e}_2$ swapped. Using the second syndrome, if $\wt(\mathbf{s}_2)\leq3$, we get $\widehat{\mathbf{e}}=(\mathbf{0}\mid\mathbf{s}_2^T)$.
+
+\noindent\textbf{Case 4: $\wt(\mathbf{e}_1)=1$ and $\wt(\mathbf{e}_2)\leq2$.}
+Analogously to Case 2, we use the second syndrome and compare it with the columns of $B$. If $\wt(\mathbf{s}_2+\mathbf{b}_i)\leq2$ for some $i$, we get $\widehat{\mathbf{e}}=(\mathbf{u}_i\mid(\mathbf{s}_2+\mathbf{b}_i)^T)$. \href{https://cryptography101.ca/wp-content/uploads/2024/04/coding-slides4.pdf}{\colorbox{yellow}{[cite]}}
+
+\noindent\textbf{Algorithm: Decoding $\Golay{24}$.}
+Since the actual error vector and its Hamming weight are unknown to the receiver, complete the following procedure for any codeword $r$ received:
+\begin{enumerate}
+    \item Compute $\mathbf{s}_1=G\mathbf{r}^T$. If $\wt(\mathbf{s}_1)\leq3$, apply Case 1.
+    \item Otherwise, compare $\mathbf{s}_1$ with each column $\mathbf{b}_i$ of $B$. If $\wt(\mathbf{s}_1+\mathbf{b}_i)\leq2$ for some $i$, apply Case 2. 
+    \item Otherwise, compute $\mathbf{s}_2=H\mathbf{r}^T$. If $\wt(\mathbf{s}_2)\leq3$, apply Case 3.
+    \item Otherwise, compare $\mathbf{s}_2$ with each column $\mathbf{b}_i$ of $B$. If $\wt(\mathbf{s}_2+\mathbf{b}_i)\leq2$ for some $i$, apply Case 4.
+\end{enumerate}
+Stop at the first successful test and decode $\mathbf{r}$ with $\widehat{\mathbf{c}}=\mathbf{r}+\widehat{\mathbf{e}}$. If all four tests fail, the received word has more than three errors is beyond error-correcting capabilities. \href{https://cryptography101.ca/wp-content/uploads/2024/04/coding-slides4.pdf}{\colorbox{yellow}{[cite]}}
+
+\noindent\textbf{Correctness.}
+Since each successful test produces an error estimate $\widehat{\mathbf{e}}$ of weight at most $3$ with the same syndrome as $\mathbf{r}$, the corrected vector $\widehat{\mathbf{c}}=\mathbf{r}+\widehat{\mathbf{e}}$ belongs to $\Golay{24}$. By \textbf{Theorem} \ref{thm:error-thresholds}, such a codeword within distance $3$ of $\mathbf{r}$ is unique, so no further tests are necessary. Since the four cases exhaust all error patterns of weight at most $3$, the algorithm guarantees correction of up to three errors. 
+
+\begin{comment}
 \subsubsection{Syndrome Decoding}
 
 From \textbf{Lemma} \ref{lem:t2-coset-partition}, the ambient space $\Ftwo^{23}$ is partitioned into $2^{23-12}=2^{11}$ distinct cosets of $\Golay{23}$. Recall that the syndrome of a vector identifies which coset it belongs to, and that its coset leader is a vector of minimum Hamming weight in that coset.
@@ -32,3 +88,5 @@ The decoding procedure is then as follows, with $D=G_R^{-1}G_L$ computed in adva
     Otherwise, try the next permutation.
 \end{enumerate}
 The theorem guarantees that when at most $3$ errors occur, some permutation will place all errors outside the information set. Any candidate that passes the distance test is within distance $3$ of the received word after undoing the permutation, and by perfection it must be the unique nearest codeword. As with syndrome decoding, this guarantees recovery of the original codeword only when at most $3$ errors occur. If the code was originally represented in a different coordinate order, the corresponding coordinate relabeling must also be applied before and after this procedure.
+
+\end{comment}
